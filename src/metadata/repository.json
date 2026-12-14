@@ -1,0 +1,7 @@
+{
+  "kind": "library",
+  "purpose": "Provide standalone reusable signal visualizations without playback or source dependencies.",
+  "schemaVersion": 1,
+  "summary": "Source-independent cross-platform signal visualization processing and renderers.",
+  "title": "Ankhorage Visualizations"
+}
