@@ -1,0 +1,14 @@
+sequenceDiagram
+  participant participant_measureLevelMeterInput as measureLevelMeterInput
+  participant participant_processLevelMeter as processLevelMeter
+  participant participant_resolveHeldPeak as resolveHeldPeak
+  participant participant_smoothLevel as smoothLevel
+  participant participant_validateProcessingInput as validateProcessingInput
+  participant_processLevelMeter->>participant_validateProcessingInput: validateProcessingInput()
+  participant_validateProcessingInput-->>participant_processLevelMeter: return
+  participant_processLevelMeter->>participant_measureLevelMeterInput: measureLevelMeterInput()
+  participant_measureLevelMeterInput-->>participant_processLevelMeter: return
+  participant_processLevelMeter->>participant_smoothLevel: smoothLevel()
+  participant_smoothLevel-->>participant_processLevelMeter: return
+  participant_processLevelMeter->>participant_resolveHeldPeak: resolveHeldPeak()
+  participant_resolveHeldPeak-->>participant_processLevelMeter: return

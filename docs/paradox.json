@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.2.0",
+      "value": "v0.3.0",
       "color": "cb3837"
     },
     {
@@ -77,6 +77,42 @@
   ],
   "modules": [
     {
+      "path": "src/features/levelMeter/createLevelMeterGeometry.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/levelMeter/createLevelMeterGeometry.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/levelMeter/createLevelMeterGeometry.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/levelMeter.ts"
+      ],
+      "exports": [
+        "createLevelMeterGeometry"
+      ]
+    },
+    {
+      "path": "src/features/levelMeter/processLevelMeter.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/levelMeter/processLevelMeter.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/levelMeter/processLevelMeter.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/levelMeter.ts"
+      ],
+      "exports": [
+        "processLevelMeter"
+      ]
+    },
+    {
       "path": "src/features/waveform/createWaveformGeometry.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -119,6 +155,13 @@
       "dependencies": [],
       "exports": [
         "downsampleWaveform",
+        "LevelMeterInput",
+        "LevelMeterProcessingOptions",
+        "LevelMeterSampleInput",
+        "LevelMeterScalarInput",
+        "LevelMeterScale",
+        "LevelMeterState",
+        "processLevelMeter",
         "WaveformChannelSamples",
         "WaveformColumn",
         "WaveformData",
@@ -133,8 +176,27 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
+        "LevelMeter",
+        "LevelMeterProps",
         "Waveform",
         "WaveformProps"
+      ]
+    },
+    {
+      "path": "src/react-native/LevelMeter.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": []
+    },
+    {
+      "path": "src/react-native/LevelMeter.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/levelMeter/createLevelMeterGeometry.ts",
+        "src/react-native/types.ts"
+      ],
+      "exports": [
+        "LevelMeter"
       ]
     },
     {
@@ -152,9 +214,11 @@
       "path": "src/react-native/types.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/types/levelMeter.ts",
         "src/types/waveform.ts"
       ],
       "exports": [
+        "LevelMeterProps",
         "WaveformProps"
       ]
     },
@@ -177,6 +241,19 @@
       ]
     },
     {
+      "path": "src/types/levelMeter.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "LevelMeterInput",
+        "LevelMeterProcessingOptions",
+        "LevelMeterSampleInput",
+        "LevelMeterScalarInput",
+        "LevelMeterScale",
+        "LevelMeterState"
+      ]
+    },
+    {
       "path": "src/types/waveform.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -195,6 +272,8 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
+        "LevelMeter",
+        "LevelMeterProps",
         "Waveform",
         "WaveformProps"
       ]
@@ -240,6 +319,307 @@
             }
           ],
           "returnType": "readonly (readonly WaveformColumn[])[]",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "LevelMeterInput",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/levelMeter.ts",
+      "sourceLocation": {
+        "filePath": "src/types/levelMeter.ts",
+        "line": 16,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "LevelMeterProcessingOptions",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/levelMeter.ts",
+      "sourceLocation": {
+        "filePath": "src/types/levelMeter.ts",
+        "line": 26,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "holdDuration",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "smoothing",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "LevelMeterSampleInput",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/levelMeter.ts",
+      "sourceLocation": {
+        "filePath": "src/types/levelMeter.ts",
+        "line": 9,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "kind",
+          "kind": "property",
+          "type": "\"samples\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "samples",
+          "kind": "property",
+          "type": "readonly number[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "timestamp",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "LevelMeterScalarInput",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/levelMeter.ts",
+      "sourceLocation": {
+        "filePath": "src/types/levelMeter.ts",
+        "line": 2,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "kind",
+          "kind": "property",
+          "type": "\"scalar\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "timestamp",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "value",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "LevelMeterScale",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/levelMeter.ts",
+      "sourceLocation": {
+        "filePath": "src/types/levelMeter.ts",
+        "line": 19,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "maximum",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "minimum",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "unit",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "LevelMeterState",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/levelMeter.ts",
+      "sourceLocation": {
+        "filePath": "src/types/levelMeter.ts",
+        "line": 32,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "heldPeak",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "heldPeakUntil",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "peak",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "rms",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "timestamp",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "processLevelMeter",
+      "title": null,
+      "description": "Measure source-neutral scalar or sample input and advance immutable RMS, peak, smoothing, and hold state.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/levelMeter/processLevelMeter.ts",
+      "sourceLocation": {
+        "filePath": "src/features/levelMeter/processLevelMeter.ts",
+        "line": 8,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "LevelMeterInput",
+        "LevelMeterProcessingOptions",
+        "LevelMeterState"
+      ],
+      "signatures": [
+        {
+          "label": "(input: LevelMeterInput, options: LevelMeterProcessingOptions, previous?: LevelMeterState | undefined) => LevelMeterState",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "LevelMeterInput",
+              "required": true,
+              "description": null
+            },
+            {
+              "name": "options",
+              "type": "LevelMeterProcessingOptions",
+              "required": true,
+              "description": null
+            },
+            {
+              "name": "previous",
+              "type": "LevelMeterState | undefined",
+              "required": false,
+              "description": null
+            }
+          ],
+          "returnType": "LevelMeterState",
           "returnDescription": null
         }
       ],
@@ -503,6 +883,94 @@
   "components": [],
   "sourceFunctions": [
     {
+      "name": "createLevelMeterGeometry",
+      "description": "Normalize processed level-meter values into renderer coordinates using the caller's explicit numeric scale.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/levelMeter/createLevelMeterGeometry.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateLevelMeterScale",
+      "description": "Reject ambiguous or degenerate renderer scales before values are displayed.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/levelMeter/createLevelMeterGeometry.ts",
+        "line": 22,
+        "column": 1
+      }
+    },
+    {
+      "name": "normalizeLevel",
+      "description": "Map a raw measurement into the visible unit interval while clipping values outside the selected scale.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/levelMeter/createLevelMeterGeometry.ts",
+        "line": 38,
+        "column": 1
+      }
+    },
+    {
+      "name": "processLevelMeter",
+      "description": "Measure source-neutral scalar or sample input and advance immutable RMS, peak, smoothing, and hold state.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/levelMeter/processLevelMeter.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateProcessingInput",
+      "description": "Verify time ordering and display controls before updating deterministic processing state.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/levelMeter/processLevelMeter.ts",
+        "line": 30,
+        "column": 1
+      }
+    },
+    {
+      "name": "measureLevelMeterInput",
+      "description": "Extract absolute peak and root-mean-square measurements while ignoring invalid sample values.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/levelMeter/processLevelMeter.ts",
+        "line": 53,
+        "column": 1
+      }
+    },
+    {
+      "name": "smoothLevel",
+      "description": "Retain a fraction of the prior display value so callers control how quickly a meter reacts.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/levelMeter/processLevelMeter.ts",
+        "line": 83,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveHeldPeak",
+      "description": "Keep the greatest display peak until its caller-supplied hold duration expires.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/levelMeter/processLevelMeter.ts",
+        "line": 88,
+        "column": 1
+      }
+    },
+    {
       "name": "createWaveformGeometry",
       "description": "Convert bounded signal buckets into source-independent coordinates for a renderer.",
       "see": [],
@@ -565,6 +1033,39 @@
       "sourceLocation": {
         "filePath": "src/features/waveform/downsampleWaveform.ts",
         "line": 30,
+        "column": 1
+      }
+    },
+    {
+      "name": "asTestElement",
+      "description": "Narrow the mocked element structure used to inspect renderer output without a native runtime.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/react-native/LevelMeter.test.ts",
+        "line": 49,
+        "column": 1
+      }
+    },
+    {
+      "name": "isTestElement",
+      "description": "Identify element values emitted by the local React mock.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/react-native/LevelMeter.test.ts",
+        "line": 55,
+        "column": 1
+      }
+    },
+    {
+      "name": "LevelMeter",
+      "description": "Render a processed source-neutral level meter with an explicit scale using React Native primitives that also map to the web.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/react-native/LevelMeter.ts",
+        "line": 9,
         "column": 1
       }
     },
@@ -753,6 +1254,14 @@
       "symbolName": "downsampleWaveform",
       "description": "Bound each signal channel to display buckets while retaining extrema and mean values.",
       "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "processLevelMeter",
+      "sourcePath": "src/features/levelMeter/processLevelMeter.ts",
+      "symbolName": "processLevelMeter",
+      "description": "Measure source-neutral scalar or sample input and advance immutable RMS, peak, smoothing, and hold state.",
+      "isReadme": false
     }
   ],
   "graphs": {
@@ -764,13 +1273,28 @@
       },
       {
         "fromPath": "src/index.ts",
+        "toPath": "src/features/levelMeter/processLevelMeter.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
         "toPath": "src/features/waveform/downsampleWaveform.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/types/levelMeter.ts",
         "sourcePath": "src/index.ts"
       },
       {
         "fromPath": "src/index.ts",
         "toPath": "src/types/waveform.ts",
         "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/react-native/index.ts",
+        "toPath": "src/react-native/LevelMeter.ts",
+        "sourcePath": "src/react-native/index.ts"
       },
       {
         "fromPath": "src/react-native/index.ts",
@@ -783,6 +1307,16 @@
         "sourcePath": "src/react-native/index.ts"
       },
       {
+        "fromPath": "src/react-native/LevelMeter.ts",
+        "toPath": "src/features/levelMeter/createLevelMeterGeometry.ts",
+        "sourcePath": "src/react-native/LevelMeter.ts"
+      },
+      {
+        "fromPath": "src/react-native/LevelMeter.ts",
+        "toPath": "src/react-native/types.ts",
+        "sourcePath": "src/react-native/LevelMeter.ts"
+      },
+      {
         "fromPath": "src/react-native/renderWaveformChannels.ts",
         "toPath": "src/features/waveform/createWaveformGeometry.ts",
         "sourcePath": "src/react-native/renderWaveformChannels.ts"
@@ -791,6 +1325,11 @@
         "fromPath": "src/react-native/renderWaveformChannels.ts",
         "toPath": "src/types/waveform.ts",
         "sourcePath": "src/react-native/renderWaveformChannels.ts"
+      },
+      {
+        "fromPath": "src/react-native/types.ts",
+        "toPath": "src/types/levelMeter.ts",
+        "sourcePath": "src/react-native/types.ts"
       },
       {
         "fromPath": "src/react-native/types.ts",
@@ -814,6 +1353,11 @@
       },
       {
         "fromPath": "src/web/index.ts",
+        "toPath": "src/react-native/LevelMeter.ts",
+        "sourcePath": "src/web/index.ts"
+      },
+      {
+        "fromPath": "src/web/index.ts",
         "toPath": "src/react-native/types.ts",
         "sourcePath": "src/web/index.ts"
       },
@@ -821,6 +1365,26 @@
         "fromPath": "src/web/index.ts",
         "toPath": "src/react-native/Waveform.ts",
         "sourcePath": "src/web/index.ts"
+      },
+      {
+        "fromPath": "src/features/levelMeter/createLevelMeterGeometry.test.ts",
+        "toPath": "src/features/levelMeter/createLevelMeterGeometry.ts",
+        "sourcePath": "src/features/levelMeter/createLevelMeterGeometry.test.ts"
+      },
+      {
+        "fromPath": "src/features/levelMeter/createLevelMeterGeometry.ts",
+        "toPath": "src/types/levelMeter.ts",
+        "sourcePath": "src/features/levelMeter/createLevelMeterGeometry.ts"
+      },
+      {
+        "fromPath": "src/features/levelMeter/processLevelMeter.test.ts",
+        "toPath": "src/features/levelMeter/processLevelMeter.ts",
+        "sourcePath": "src/features/levelMeter/processLevelMeter.test.ts"
+      },
+      {
+        "fromPath": "src/features/levelMeter/processLevelMeter.ts",
+        "toPath": "src/types/levelMeter.ts",
+        "sourcePath": "src/features/levelMeter/processLevelMeter.ts"
       },
       {
         "fromPath": "src/features/waveform/createWaveformGeometry.ts",
@@ -855,6 +1419,48 @@
         "toSymbol": "expect",
         "callExpression": "expect",
         "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "src/react-native/LevelMeter.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/react-native/LevelMeter.test.ts"
+      },
+      {
+        "fromSymbol": "src/react-native/LevelMeter.test.ts",
+        "toSymbol": "asTestElement",
+        "callExpression": "asTestElement",
+        "sourcePath": "src/react-native/LevelMeter.test.ts"
+      },
+      {
+        "fromSymbol": "src/react-native/LevelMeter.test.ts",
+        "toSymbol": "LevelMeter",
+        "callExpression": "LevelMeter",
+        "sourcePath": "src/react-native/LevelMeter.test.ts"
+      },
+      {
+        "fromSymbol": "src/react-native/LevelMeter.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/react-native/LevelMeter.test.ts"
+      },
+      {
+        "fromSymbol": "asTestElement",
+        "toSymbol": "isTestElement",
+        "callExpression": "isTestElement",
+        "sourcePath": "src/react-native/LevelMeter.test.ts"
+      },
+      {
+        "fromSymbol": "LevelMeter",
+        "toSymbol": "createLevelMeterGeometry",
+        "callExpression": "createLevelMeterGeometry",
+        "sourcePath": "src/react-native/LevelMeter.ts"
+      },
+      {
+        "fromSymbol": "LevelMeter",
+        "toSymbol": "createElement",
+        "callExpression": "createElement",
+        "sourcePath": "src/react-native/LevelMeter.ts"
       },
       {
         "fromSymbol": "src/react-native/renderWaveformChannels.ts",
@@ -1079,6 +1685,78 @@
         "sourcePath": "src/react-native/Waveform.ts"
       },
       {
+        "fromSymbol": "src/features/levelMeter/createLevelMeterGeometry.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/levelMeter/createLevelMeterGeometry.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/levelMeter/createLevelMeterGeometry.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/levelMeter/createLevelMeterGeometry.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/levelMeter/createLevelMeterGeometry.test.ts",
+        "toSymbol": "createLevelMeterGeometry",
+        "callExpression": "createLevelMeterGeometry",
+        "sourcePath": "src/features/levelMeter/createLevelMeterGeometry.test.ts"
+      },
+      {
+        "fromSymbol": "createLevelMeterGeometry",
+        "toSymbol": "validateLevelMeterScale",
+        "callExpression": "validateLevelMeterScale",
+        "sourcePath": "src/features/levelMeter/createLevelMeterGeometry.ts"
+      },
+      {
+        "fromSymbol": "createLevelMeterGeometry",
+        "toSymbol": "normalizeLevel",
+        "callExpression": "normalizeLevel",
+        "sourcePath": "src/features/levelMeter/createLevelMeterGeometry.ts"
+      },
+      {
+        "fromSymbol": "src/features/levelMeter/processLevelMeter.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/levelMeter/processLevelMeter.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/levelMeter/processLevelMeter.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/levelMeter/processLevelMeter.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/levelMeter/processLevelMeter.test.ts",
+        "toSymbol": "processLevelMeter",
+        "callExpression": "processLevelMeter",
+        "sourcePath": "src/features/levelMeter/processLevelMeter.test.ts"
+      },
+      {
+        "fromSymbol": "processLevelMeter",
+        "toSymbol": "validateProcessingInput",
+        "callExpression": "validateProcessingInput",
+        "sourcePath": "src/features/levelMeter/processLevelMeter.ts"
+      },
+      {
+        "fromSymbol": "processLevelMeter",
+        "toSymbol": "measureLevelMeterInput",
+        "callExpression": "measureLevelMeterInput",
+        "sourcePath": "src/features/levelMeter/processLevelMeter.ts"
+      },
+      {
+        "fromSymbol": "processLevelMeter",
+        "toSymbol": "smoothLevel",
+        "callExpression": "smoothLevel",
+        "sourcePath": "src/features/levelMeter/processLevelMeter.ts"
+      },
+      {
+        "fromSymbol": "processLevelMeter",
+        "toSymbol": "resolveHeldPeak",
+        "callExpression": "resolveHeldPeak",
+        "sourcePath": "src/features/levelMeter/processLevelMeter.ts"
+      },
+      {
         "fromSymbol": "createWaveformGeometry",
         "toSymbol": "downsampleWaveform",
         "callExpression": "downsampleWaveform",
@@ -1128,6 +1806,21 @@
       }
     ],
     "typeReferences": [
+      {
+        "fromSymbol": "processLevelMeter",
+        "toType": "LevelMeterInput",
+        "sourcePath": "src/features/levelMeter/processLevelMeter.ts"
+      },
+      {
+        "fromSymbol": "processLevelMeter",
+        "toType": "LevelMeterProcessingOptions",
+        "sourcePath": "src/features/levelMeter/processLevelMeter.ts"
+      },
+      {
+        "fromSymbol": "processLevelMeter",
+        "toType": "LevelMeterState",
+        "sourcePath": "src/features/levelMeter/processLevelMeter.ts"
+      },
       {
         "fromSymbol": "downsampleWaveform",
         "toType": "WaveformColumn",

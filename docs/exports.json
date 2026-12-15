@@ -45,6 +45,307 @@
     "structuredRows": []
   },
   {
+    "name": "LevelMeterInput",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/levelMeter.ts",
+    "sourceLocation": {
+      "filePath": "src/types/levelMeter.ts",
+      "line": 16,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "LevelMeterProcessingOptions",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/levelMeter.ts",
+    "sourceLocation": {
+      "filePath": "src/types/levelMeter.ts",
+      "line": 26,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "holdDuration",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "smoothing",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "LevelMeterSampleInput",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/levelMeter.ts",
+    "sourceLocation": {
+      "filePath": "src/types/levelMeter.ts",
+      "line": 9,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"samples\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "samples",
+        "kind": "property",
+        "type": "readonly number[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "timestamp",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "LevelMeterScalarInput",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/levelMeter.ts",
+    "sourceLocation": {
+      "filePath": "src/types/levelMeter.ts",
+      "line": 2,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"scalar\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "timestamp",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "value",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "LevelMeterScale",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/levelMeter.ts",
+    "sourceLocation": {
+      "filePath": "src/types/levelMeter.ts",
+      "line": 19,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "maximum",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "minimum",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "unit",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "LevelMeterState",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/levelMeter.ts",
+    "sourceLocation": {
+      "filePath": "src/types/levelMeter.ts",
+      "line": 32,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "heldPeak",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "heldPeakUntil",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "peak",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "rms",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "timestamp",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "processLevelMeter",
+    "title": null,
+    "description": "Measure source-neutral scalar or sample input and advance immutable RMS, peak, smoothing, and hold state.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/levelMeter/processLevelMeter.ts",
+    "sourceLocation": {
+      "filePath": "src/features/levelMeter/processLevelMeter.ts",
+      "line": 8,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "LevelMeterInput",
+      "LevelMeterProcessingOptions",
+      "LevelMeterState"
+    ],
+    "signatures": [
+      {
+        "label": "(input: LevelMeterInput, options: LevelMeterProcessingOptions, previous?: LevelMeterState | undefined) => LevelMeterState",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "LevelMeterInput",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "options",
+            "type": "LevelMeterProcessingOptions",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "previous",
+            "type": "LevelMeterState | undefined",
+            "required": false,
+            "description": null
+          }
+        ],
+        "returnType": "LevelMeterState",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "WaveformChannelSamples",
     "title": null,
     "description": null,

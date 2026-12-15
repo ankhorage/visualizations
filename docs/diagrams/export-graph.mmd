@@ -1,20 +1,44 @@
 graph LR
+  module_src_features_levelMeter_createLevelMeterGeometry_test_ts["src/features/levelMeter/createLevelMeterGeometry.test.ts"]
+  module_src_features_levelMeter_createLevelMeterGeometry_ts["src/features/levelMeter/createLevelMeterGeometry.ts"]
+  module_src_features_levelMeter_processLevelMeter_test_ts["src/features/levelMeter/processLevelMeter.test.ts"]
+  module_src_features_levelMeter_processLevelMeter_ts["src/features/levelMeter/processLevelMeter.ts"]
   module_src_features_waveform_createWaveformGeometry_ts["src/features/waveform/createWaveformGeometry.ts"]
   module_src_features_waveform_downsampleWaveform_test_ts["src/features/waveform/downsampleWaveform.test.ts"]
   module_src_features_waveform_downsampleWaveform_ts["src/features/waveform/downsampleWaveform.ts"]
   module_src_index_test_ts["src/index.test.ts"]
   module_src_index_ts["src/index.ts"]
   module_src_react_native_index_ts["src/react-native/index.ts"]
+  module_src_react_native_LevelMeter_test_ts["src/react-native/LevelMeter.test.ts"]
+  module_src_react_native_LevelMeter_ts["src/react-native/LevelMeter.ts"]
   module_src_react_native_renderWaveformChannels_ts["src/react-native/renderWaveformChannels.ts"]
   module_src_react_native_types_ts["src/react-native/types.ts"]
   module_src_react_native_Waveform_test_ts["src/react-native/Waveform.test.ts"]
   module_src_react_native_Waveform_ts["src/react-native/Waveform.ts"]
+  module_src_types_levelMeter_ts["src/types/levelMeter.ts"]
   module_src_types_waveform_ts["src/types/waveform.ts"]
   module_src_web_index_ts["src/web/index.ts"]
   export_downsampleWaveform["downsampleWaveform"]
   module_src_features_waveform_downsampleWaveform_ts --> export_downsampleWaveform
   export_downsampleWaveform -.-> export_WaveformColumn
   export_downsampleWaveform -.-> export_WaveformData
+  export_LevelMeterInput["LevelMeterInput"]
+  module_src_types_levelMeter_ts --> export_LevelMeterInput
+  export_LevelMeterProcessingOptions["LevelMeterProcessingOptions"]
+  module_src_types_levelMeter_ts --> export_LevelMeterProcessingOptions
+  export_LevelMeterSampleInput["LevelMeterSampleInput"]
+  module_src_types_levelMeter_ts --> export_LevelMeterSampleInput
+  export_LevelMeterScalarInput["LevelMeterScalarInput"]
+  module_src_types_levelMeter_ts --> export_LevelMeterScalarInput
+  export_LevelMeterScale["LevelMeterScale"]
+  module_src_types_levelMeter_ts --> export_LevelMeterScale
+  export_LevelMeterState["LevelMeterState"]
+  module_src_types_levelMeter_ts --> export_LevelMeterState
+  export_processLevelMeter["processLevelMeter"]
+  module_src_features_levelMeter_processLevelMeter_ts --> export_processLevelMeter
+  export_processLevelMeter -.-> export_LevelMeterInput
+  export_processLevelMeter -.-> export_LevelMeterProcessingOptions
+  export_processLevelMeter -.-> export_LevelMeterState
   export_WaveformChannelSamples["WaveformChannelSamples"]
   module_src_types_waveform_ts --> export_WaveformChannelSamples
   export_WaveformColumn["WaveformColumn"]
