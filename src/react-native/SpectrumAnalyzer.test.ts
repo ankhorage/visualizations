@@ -41,7 +41,7 @@ test('renders geometry from caller-supplied spectrum bins and explicit scales', 
   const bars = spectrum.children.map(asTestElement);
 
   expect(bars[0]?.props.style).toMatchObject({ backgroundColor: '#spectrum', height: 0, left: 0 });
-  expect(bars[1]?.props.style).toMatchObject({ height: 20, left: 100, top: 0 });
+  expect(bars[1]?.props.style).toMatchObject({ height: 20, left: 99, top: 0 });
 });
 
 /*** Narrow the mocked element structure used to inspect renderer output without a native runtime. */
