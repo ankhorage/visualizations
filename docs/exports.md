@@ -108,6 +108,21 @@ Measure source-neutral scalar or sample input and advance immutable RMS, peak, s
   - previous: `LevelMeterState | undefined` (optional)
   - returns: `LevelMeterState`
 
+## processSpectrogram
+
+Kind: `function`
+Module: `src/features/spectrogram/processSpectrogram.ts`
+Source: `src/features/spectrogram/processSpectrogram.ts:5:1`
+
+Append a processed source-neutral spectrum frame while retaining only the configured bounded history.
+
+### Signatures
+
+- `(history: SpectrogramHistory, input: SpectrogramFrameInput) => SpectrogramHistory`
+  - history: `SpectrogramHistory`
+  - input: `SpectrogramFrameInput`
+  - returns: `SpectrogramHistory`
+
 ## processSpectrum
 
 Kind: `function`
@@ -121,6 +136,86 @@ Return supplied frequency bins unchanged or calculate one-sided magnitudes from 
 - `(input: SpectrumInput) => SpectrumFrequencyBins`
   - input: `SpectrumInput`
   - returns: `SpectrumFrequencyBins`
+
+## SpectrogramColorMapping
+
+Kind: `type`
+Module: `src/types/spectrogram.ts`
+Source: `src/types/spectrogram.ts:30:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| colors | property | `readonly string[]` | yes |  |
+
+## SpectrogramFrame
+
+Kind: `type`
+Module: `src/types/spectrogram.ts`
+Source: `src/types/spectrogram.ts:10:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| spectrum | property | `SpectrumFrequencyBins` | yes |  |
+| timestamp | property | `number` | yes |  |
+
+## SpectrogramFrameInput
+
+Kind: `type`
+Module: `src/types/spectrogram.ts`
+Source: `src/types/spectrogram.ts:4:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| spectrum | property | `SpectrumInput` | yes |  |
+| timestamp | property | `number` | yes |  |
+
+## SpectrogramHistory
+
+Kind: `type`
+Module: `src/types/spectrogram.ts`
+Source: `src/types/spectrogram.ts:16:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| frames | property | `readonly SpectrogramFrame[]` | yes |  |
+| maximumFrames | property | `number` | yes |  |
+| timeUnit | property | `string` | yes |  |
+
+## SpectrogramScales
+
+Kind: `type`
+Module: `src/types/spectrogram.ts`
+Source: `src/types/spectrogram.ts:35:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| frequency | property | `SpectrumScale` | yes |  |
+| magnitude | property | `SpectrumScale` | yes |  |
+| time | property | `SpectrogramTimeScale` | yes |  |
+
+## SpectrogramTimeScale
+
+Kind: `type`
+Module: `src/types/spectrogram.ts`
+Source: `src/types/spectrogram.ts:23:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| maximum | property | `number` | yes |  |
+| minimum | property | `number` | yes |  |
+| unit | property | `string` | yes |  |
 
 ## SpectrumFrequencyBin
 

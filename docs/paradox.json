@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.4.0",
+      "value": "v0.5.0",
       "color": "cb3837"
     },
     {
@@ -113,6 +113,44 @@
       ]
     },
     {
+      "path": "src/features/spectrogram/createSpectrogramGeometry.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/spectrogram/createSpectrogramGeometry.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/spectrogram/createSpectrogramGeometry.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/spectrogram.ts",
+        "src/types/spectrumAnalyzer.ts"
+      ],
+      "exports": [
+        "createSpectrogramGeometry"
+      ]
+    },
+    {
+      "path": "src/features/spectrogram/processSpectrogram.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/spectrogram/processSpectrogram.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/spectrogram/processSpectrogram.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/spectrumAnalyzer/processSpectrum.ts",
+        "src/types/spectrogram.ts"
+      ],
+      "exports": [
+        "processSpectrogram"
+      ]
+    },
+    {
       "path": "src/features/spectrumAnalyzer/createSpectrumGeometry.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -198,7 +236,14 @@
         "LevelMeterScale",
         "LevelMeterState",
         "processLevelMeter",
+        "processSpectrogram",
         "processSpectrum",
+        "SpectrogramColorMapping",
+        "SpectrogramFrame",
+        "SpectrogramFrameInput",
+        "SpectrogramHistory",
+        "SpectrogramScales",
+        "SpectrogramTimeScale",
         "SpectrumFrequencyBin",
         "SpectrumFrequencyBins",
         "SpectrumInput",
@@ -220,6 +265,8 @@
       "exports": [
         "LevelMeter",
         "LevelMeterProps",
+        "Spectrogram",
+        "SpectrogramProps",
         "SpectrumAnalyzer",
         "SpectrumAnalyzerProps",
         "Waveform",
@@ -244,6 +291,14 @@
       ]
     },
     {
+      "path": "src/react-native/renderVisualization.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "renderVisualization"
+      ]
+    },
+    {
       "path": "src/react-native/renderWaveformChannels.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -252,6 +307,24 @@
       ],
       "exports": [
         "renderWaveformChannels"
+      ]
+    },
+    {
+      "path": "src/react-native/Spectrogram.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": []
+    },
+    {
+      "path": "src/react-native/Spectrogram.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/spectrogram/createSpectrogramGeometry.ts",
+        "src/react-native/renderVisualization.ts",
+        "src/react-native/types.ts"
+      ],
+      "exports": [
+        "Spectrogram"
       ]
     },
     {
@@ -265,6 +338,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/spectrumAnalyzer/createSpectrumGeometry.ts",
+        "src/react-native/renderVisualization.ts",
         "src/react-native/types.ts"
       ],
       "exports": [
@@ -276,11 +350,13 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/types/levelMeter.ts",
+        "src/types/spectrogram.ts",
         "src/types/spectrumAnalyzer.ts",
         "src/types/waveform.ts"
       ],
       "exports": [
         "LevelMeterProps",
+        "SpectrogramProps",
         "SpectrumAnalyzerProps",
         "WaveformProps"
       ]
@@ -317,6 +393,21 @@
       ]
     },
     {
+      "path": "src/types/spectrogram.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/spectrumAnalyzer.ts"
+      ],
+      "exports": [
+        "SpectrogramColorMapping",
+        "SpectrogramFrame",
+        "SpectrogramFrameInput",
+        "SpectrogramHistory",
+        "SpectrogramScales",
+        "SpectrogramTimeScale"
+      ]
+    },
+    {
       "path": "src/types/spectrumAnalyzer.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -349,6 +440,8 @@
       "exports": [
         "LevelMeter",
         "LevelMeterProps",
+        "Spectrogram",
+        "SpectrogramProps",
         "SpectrumAnalyzer",
         "SpectrumAnalyzerProps",
         "Waveform",
@@ -704,6 +797,51 @@
       "structuredRows": []
     },
     {
+      "name": "processSpectrogram",
+      "title": null,
+      "description": "Append a processed source-neutral spectrum frame while retaining only the configured bounded history.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/spectrogram/processSpectrogram.ts",
+      "sourceLocation": {
+        "filePath": "src/features/spectrogram/processSpectrogram.ts",
+        "line": 5,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "SpectrogramFrameInput",
+        "SpectrogramHistory"
+      ],
+      "signatures": [
+        {
+          "label": "(history: SpectrogramHistory, input: SpectrogramFrameInput) => SpectrogramHistory",
+          "parameters": [
+            {
+              "name": "history",
+              "type": "SpectrogramHistory",
+              "required": true,
+              "description": null
+            },
+            {
+              "name": "input",
+              "type": "SpectrogramFrameInput",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "SpectrogramHistory",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "processSpectrum",
       "title": null,
       "description": "Return supplied frequency bins unchanged or calculate one-sided magnitudes from a source-neutral sampled frame.",
@@ -740,6 +878,251 @@
         }
       ],
       "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "SpectrogramColorMapping",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/spectrogram.ts",
+      "sourceLocation": {
+        "filePath": "src/types/spectrogram.ts",
+        "line": 30,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "colors",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "SpectrogramFrame",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/spectrogram.ts",
+      "sourceLocation": {
+        "filePath": "src/types/spectrogram.ts",
+        "line": 10,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "SpectrumFrequencyBins"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "spectrum",
+          "kind": "property",
+          "type": "SpectrumFrequencyBins",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "timestamp",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "SpectrogramFrameInput",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/spectrogram.ts",
+      "sourceLocation": {
+        "filePath": "src/types/spectrogram.ts",
+        "line": 4,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "SpectrumInput"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "spectrum",
+          "kind": "property",
+          "type": "SpectrumInput",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "timestamp",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "SpectrogramHistory",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/spectrogram.ts",
+      "sourceLocation": {
+        "filePath": "src/types/spectrogram.ts",
+        "line": 16,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "SpectrogramFrame"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "frames",
+          "kind": "property",
+          "type": "readonly SpectrogramFrame[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "maximumFrames",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "timeUnit",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "SpectrogramScales",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/spectrogram.ts",
+      "sourceLocation": {
+        "filePath": "src/types/spectrogram.ts",
+        "line": 35,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "SpectrogramTimeScale",
+        "SpectrumScale"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "frequency",
+          "kind": "property",
+          "type": "SpectrumScale",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "magnitude",
+          "kind": "property",
+          "type": "SpectrumScale",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "time",
+          "kind": "property",
+          "type": "SpectrogramTimeScale",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "SpectrogramTimeScale",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/spectrogram.ts",
+      "sourceLocation": {
+        "filePath": "src/types/spectrogram.ts",
+        "line": 23,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "maximum",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "minimum",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "unit",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
       "structuredRows": []
     },
     {
@@ -1301,6 +1684,149 @@
       }
     },
     {
+      "name": "createSpectrogramGeometry",
+      "description": "Map a bounded time-frequency history to display cells capped by the available horizontal and vertical resolution.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/spectrogram/createSpectrogramGeometry.ts",
+        "line": 28,
+        "column": 1
+      }
+    },
+    {
+      "name": "createDisplayCells",
+      "description": "Retain the greatest magnitude at each drawable time-frequency cell so geometry stays within display resolution.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/spectrogram/createSpectrogramGeometry.ts",
+        "line": 50,
+        "column": 1
+      }
+    },
+    {
+      "name": "displayCoordinate",
+      "description": "Convert a scaled value to a visible display coordinate while retaining the upper endpoint.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/spectrogram/createSpectrogramGeometry.ts",
+        "line": 79,
+        "column": 1
+      }
+    },
+    {
+      "name": "colorForMagnitude",
+      "description": "Select a palette color from a normalized magnitude without coupling rendering to a theme or provider.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/spectrogram/createSpectrogramGeometry.ts",
+        "line": 92,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateSpectrogramGeometryInput",
+      "description": "Reject mismatched units and invalid bounds before source-neutral values become renderer coordinates.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/spectrogram/createSpectrogramGeometry.ts",
+        "line": 106,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateFrameUnits",
+      "description": "Ensure every processed spectrum shares the explicit frequency and magnitude units selected for display.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/spectrogram/createSpectrogramGeometry.ts",
+        "line": 132,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateTimeScale",
+      "description": "Validate the time range that maps retained history timestamps to horizontal coordinates.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/spectrogram/createSpectrogramGeometry.ts",
+        "line": 142,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateSpectrumScale",
+      "description": "Validate spectrum scales including the positive lower bound required for logarithmic normalization.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/spectrogram/createSpectrogramGeometry.ts",
+        "line": 156,
+        "column": 1
+      }
+    },
+    {
+      "name": "normalizeValue",
+      "description": "Normalize and clip a value through its selected linear or logarithmic scale.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/spectrogram/createSpectrogramGeometry.ts",
+        "line": 173,
+        "column": 1
+      }
+    },
+    {
+      "name": "frequencyBins",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/spectrogram/processSpectrogram.test.ts",
+        "line": 34,
+        "column": 1
+      }
+    },
+    {
+      "name": "processSpectrogram",
+      "description": "Append a processed source-neutral spectrum frame while retaining only the configured bounded history.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/spectrogram/processSpectrogram.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateHistory",
+      "description": "Reject malformed history because its frame cap, unit, and chronological order are processing invariants.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/spectrogram/processSpectrogram.ts",
+        "line": 18,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateInputTimestamp",
+      "description": "Require a finite timestamp later than the retained history so each time-frequency column has a clear order.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/spectrogram/processSpectrogram.ts",
+        "line": 42,
+        "column": 1
+      }
+    },
+    {
       "name": "createSpectrumGeometry",
       "description": "Map source-neutral spectrum bins into bounded renderer bars using caller-selected frequency and magnitude scales.",
       "see": [],
@@ -1543,6 +2069,17 @@
       }
     },
     {
+      "name": "renderVisualization",
+      "description": "Render the shared accessible, bounded React Native container used by source-neutral visualizations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/react-native/renderVisualization.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
       "name": "renderWaveformChannels",
       "description": "Draw one signal channel in its own vertical band with the selected waveform style.",
       "see": [],
@@ -1598,13 +2135,68 @@
       }
     },
     {
+      "name": "asTestElements",
+      "description": "Narrow the keyed children collection passed directly to React without expanding its argument list.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/react-native/Spectrogram.test.ts",
+        "line": 58,
+        "column": 1
+      }
+    },
+    {
+      "name": "asTestElement",
+      "description": "Narrow the mocked element structure used to inspect renderer output without a native runtime.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/react-native/Spectrogram.test.ts",
+        "line": 64,
+        "column": 1
+      }
+    },
+    {
+      "name": "isTestElement",
+      "description": "Identify element values emitted by the local React mock.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/react-native/Spectrogram.test.ts",
+        "line": 70,
+        "column": 1
+      }
+    },
+    {
+      "name": "Spectrogram",
+      "description": "Render bounded source-neutral time-frequency cells with caller-selected scales and color mapping.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/react-native/Spectrogram.ts",
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "asTestElements",
+      "description": "Narrow the keyed children collection passed directly to React without expanding its argument list.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/react-native/SpectrumAnalyzer.test.ts",
+        "line": 49,
+        "column": 1
+      }
+    },
+    {
       "name": "asTestElement",
       "description": "Narrow the mocked element structure used to inspect renderer output without a native runtime.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/react-native/SpectrumAnalyzer.test.ts",
-        "line": 48,
+        "line": 55,
         "column": 1
       }
     },
@@ -1615,7 +2207,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/react-native/SpectrumAnalyzer.test.ts",
-        "line": 54,
+        "line": 61,
         "column": 1
       }
     },
@@ -1626,7 +2218,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/react-native/SpectrumAnalyzer.ts",
-        "line": 9,
+        "line": 10,
         "column": 1
       }
     },
@@ -1771,6 +2363,14 @@
     },
     {
       "kind": "export",
+      "name": "processSpectrogram",
+      "sourcePath": "src/features/spectrogram/processSpectrogram.ts",
+      "symbolName": "processSpectrogram",
+      "description": "Append a processed source-neutral spectrum frame while retaining only the configured bounded history.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "processSpectrum",
       "sourcePath": "src/features/spectrumAnalyzer/processSpectrum.ts",
       "symbolName": "processSpectrum",
@@ -1792,6 +2392,11 @@
       },
       {
         "fromPath": "src/index.ts",
+        "toPath": "src/features/spectrogram/processSpectrogram.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
         "toPath": "src/features/spectrumAnalyzer/processSpectrum.ts",
         "sourcePath": "src/index.ts"
       },
@@ -1807,6 +2412,11 @@
       },
       {
         "fromPath": "src/index.ts",
+        "toPath": "src/types/spectrogram.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
         "toPath": "src/types/spectrumAnalyzer.ts",
         "sourcePath": "src/index.ts"
       },
@@ -1818,6 +2428,11 @@
       {
         "fromPath": "src/react-native/index.ts",
         "toPath": "src/react-native/LevelMeter.ts",
+        "sourcePath": "src/react-native/index.ts"
+      },
+      {
+        "fromPath": "src/react-native/index.ts",
+        "toPath": "src/react-native/Spectrogram.ts",
         "sourcePath": "src/react-native/index.ts"
       },
       {
@@ -1856,8 +2471,28 @@
         "sourcePath": "src/react-native/renderWaveformChannels.ts"
       },
       {
+        "fromPath": "src/react-native/Spectrogram.ts",
+        "toPath": "src/features/spectrogram/createSpectrogramGeometry.ts",
+        "sourcePath": "src/react-native/Spectrogram.ts"
+      },
+      {
+        "fromPath": "src/react-native/Spectrogram.ts",
+        "toPath": "src/react-native/renderVisualization.ts",
+        "sourcePath": "src/react-native/Spectrogram.ts"
+      },
+      {
+        "fromPath": "src/react-native/Spectrogram.ts",
+        "toPath": "src/react-native/types.ts",
+        "sourcePath": "src/react-native/Spectrogram.ts"
+      },
+      {
         "fromPath": "src/react-native/SpectrumAnalyzer.ts",
         "toPath": "src/features/spectrumAnalyzer/createSpectrumGeometry.ts",
+        "sourcePath": "src/react-native/SpectrumAnalyzer.ts"
+      },
+      {
+        "fromPath": "src/react-native/SpectrumAnalyzer.ts",
+        "toPath": "src/react-native/renderVisualization.ts",
         "sourcePath": "src/react-native/SpectrumAnalyzer.ts"
       },
       {
@@ -1868,6 +2503,11 @@
       {
         "fromPath": "src/react-native/types.ts",
         "toPath": "src/types/levelMeter.ts",
+        "sourcePath": "src/react-native/types.ts"
+      },
+      {
+        "fromPath": "src/react-native/types.ts",
+        "toPath": "src/types/spectrogram.ts",
         "sourcePath": "src/react-native/types.ts"
       },
       {
@@ -1896,8 +2536,18 @@
         "sourcePath": "src/react-native/Waveform.ts"
       },
       {
+        "fromPath": "src/types/spectrogram.ts",
+        "toPath": "src/types/spectrumAnalyzer.ts",
+        "sourcePath": "src/types/spectrogram.ts"
+      },
+      {
         "fromPath": "src/web/index.ts",
         "toPath": "src/react-native/LevelMeter.ts",
+        "sourcePath": "src/web/index.ts"
+      },
+      {
+        "fromPath": "src/web/index.ts",
+        "toPath": "src/react-native/Spectrogram.ts",
         "sourcePath": "src/web/index.ts"
       },
       {
@@ -1934,6 +2584,36 @@
         "fromPath": "src/features/levelMeter/processLevelMeter.ts",
         "toPath": "src/types/levelMeter.ts",
         "sourcePath": "src/features/levelMeter/processLevelMeter.ts"
+      },
+      {
+        "fromPath": "src/features/spectrogram/createSpectrogramGeometry.test.ts",
+        "toPath": "src/features/spectrogram/createSpectrogramGeometry.ts",
+        "sourcePath": "src/features/spectrogram/createSpectrogramGeometry.test.ts"
+      },
+      {
+        "fromPath": "src/features/spectrogram/createSpectrogramGeometry.ts",
+        "toPath": "src/types/spectrogram.ts",
+        "sourcePath": "src/features/spectrogram/createSpectrogramGeometry.ts"
+      },
+      {
+        "fromPath": "src/features/spectrogram/createSpectrogramGeometry.ts",
+        "toPath": "src/types/spectrumAnalyzer.ts",
+        "sourcePath": "src/features/spectrogram/createSpectrogramGeometry.ts"
+      },
+      {
+        "fromPath": "src/features/spectrogram/processSpectrogram.test.ts",
+        "toPath": "src/features/spectrogram/processSpectrogram.ts",
+        "sourcePath": "src/features/spectrogram/processSpectrogram.test.ts"
+      },
+      {
+        "fromPath": "src/features/spectrogram/processSpectrogram.ts",
+        "toPath": "src/types/spectrogram.ts",
+        "sourcePath": "src/features/spectrogram/processSpectrogram.ts"
+      },
+      {
+        "fromPath": "src/features/spectrogram/processSpectrogram.ts",
+        "toPath": "src/features/spectrumAnalyzer/processSpectrum.ts",
+        "sourcePath": "src/features/spectrogram/processSpectrogram.ts"
       },
       {
         "fromPath": "src/features/spectrumAnalyzer/createSpectrumGeometry.test.ts",
@@ -2032,6 +2712,12 @@
         "sourcePath": "src/react-native/LevelMeter.ts"
       },
       {
+        "fromSymbol": "renderVisualization",
+        "toSymbol": "createElement",
+        "callExpression": "createElement",
+        "sourcePath": "src/react-native/renderVisualization.ts"
+      },
+      {
         "fromSymbol": "src/react-native/renderWaveformChannels.ts",
         "toSymbol": "scaleChannelY",
         "callExpression": "scaleChannelY",
@@ -2080,6 +2766,60 @@
         "sourcePath": "src/react-native/renderWaveformChannels.ts"
       },
       {
+        "fromSymbol": "src/react-native/Spectrogram.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/react-native/Spectrogram.test.ts"
+      },
+      {
+        "fromSymbol": "src/react-native/Spectrogram.test.ts",
+        "toSymbol": "asTestElement",
+        "callExpression": "asTestElement",
+        "sourcePath": "src/react-native/Spectrogram.test.ts"
+      },
+      {
+        "fromSymbol": "src/react-native/Spectrogram.test.ts",
+        "toSymbol": "Spectrogram",
+        "callExpression": "Spectrogram",
+        "sourcePath": "src/react-native/Spectrogram.test.ts"
+      },
+      {
+        "fromSymbol": "src/react-native/Spectrogram.test.ts",
+        "toSymbol": "asTestElements",
+        "callExpression": "asTestElements",
+        "sourcePath": "src/react-native/Spectrogram.test.ts"
+      },
+      {
+        "fromSymbol": "src/react-native/Spectrogram.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/react-native/Spectrogram.test.ts"
+      },
+      {
+        "fromSymbol": "asTestElement",
+        "toSymbol": "isTestElement",
+        "callExpression": "isTestElement",
+        "sourcePath": "src/react-native/Spectrogram.test.ts"
+      },
+      {
+        "fromSymbol": "Spectrogram",
+        "toSymbol": "createSpectrogramGeometry",
+        "callExpression": "createSpectrogramGeometry",
+        "sourcePath": "src/react-native/Spectrogram.ts"
+      },
+      {
+        "fromSymbol": "Spectrogram",
+        "toSymbol": "renderVisualization",
+        "callExpression": "renderVisualization",
+        "sourcePath": "src/react-native/Spectrogram.ts"
+      },
+      {
+        "fromSymbol": "src/react-native/Spectrogram.ts",
+        "toSymbol": "createElement",
+        "callExpression": "createElement",
+        "sourcePath": "src/react-native/Spectrogram.ts"
+      },
+      {
         "fromSymbol": "src/react-native/SpectrumAnalyzer.test.ts",
         "toSymbol": "test",
         "callExpression": "test",
@@ -2095,6 +2835,12 @@
         "fromSymbol": "src/react-native/SpectrumAnalyzer.test.ts",
         "toSymbol": "SpectrumAnalyzer",
         "callExpression": "SpectrumAnalyzer",
+        "sourcePath": "src/react-native/SpectrumAnalyzer.test.ts"
+      },
+      {
+        "fromSymbol": "src/react-native/SpectrumAnalyzer.test.ts",
+        "toSymbol": "asTestElements",
+        "callExpression": "asTestElements",
         "sourcePath": "src/react-native/SpectrumAnalyzer.test.ts"
       },
       {
@@ -2117,8 +2863,8 @@
       },
       {
         "fromSymbol": "SpectrumAnalyzer",
-        "toSymbol": "createElement",
-        "callExpression": "createElement",
+        "toSymbol": "renderVisualization",
+        "callExpression": "renderVisualization",
         "sourcePath": "src/react-native/SpectrumAnalyzer.ts"
       },
       {
@@ -2374,6 +3120,120 @@
         "sourcePath": "src/features/levelMeter/processLevelMeter.ts"
       },
       {
+        "fromSymbol": "src/features/spectrogram/createSpectrogramGeometry.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/spectrogram/createSpectrogramGeometry.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/spectrogram/createSpectrogramGeometry.test.ts",
+        "toSymbol": "createSpectrogramGeometry",
+        "callExpression": "createSpectrogramGeometry",
+        "sourcePath": "src/features/spectrogram/createSpectrogramGeometry.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/spectrogram/createSpectrogramGeometry.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/spectrogram/createSpectrogramGeometry.test.ts"
+      },
+      {
+        "fromSymbol": "createSpectrogramGeometry",
+        "toSymbol": "validateSpectrogramGeometryInput",
+        "callExpression": "validateSpectrogramGeometryInput",
+        "sourcePath": "src/features/spectrogram/createSpectrogramGeometry.ts"
+      },
+      {
+        "fromSymbol": "createSpectrogramGeometry",
+        "toSymbol": "createDisplayCells",
+        "callExpression": "createDisplayCells",
+        "sourcePath": "src/features/spectrogram/createSpectrogramGeometry.ts"
+      },
+      {
+        "fromSymbol": "src/features/spectrogram/createSpectrogramGeometry.ts",
+        "toSymbol": "colorForMagnitude",
+        "callExpression": "colorForMagnitude",
+        "sourcePath": "src/features/spectrogram/createSpectrogramGeometry.ts"
+      },
+      {
+        "fromSymbol": "src/features/spectrogram/createSpectrogramGeometry.ts",
+        "toSymbol": "displayCoordinate",
+        "callExpression": "displayCoordinate",
+        "sourcePath": "src/features/spectrogram/createSpectrogramGeometry.ts"
+      },
+      {
+        "fromSymbol": "displayCoordinate",
+        "toSymbol": "normalizeValue",
+        "callExpression": "normalizeValue",
+        "sourcePath": "src/features/spectrogram/createSpectrogramGeometry.ts"
+      },
+      {
+        "fromSymbol": "colorForMagnitude",
+        "toSymbol": "normalizeValue",
+        "callExpression": "normalizeValue",
+        "sourcePath": "src/features/spectrogram/createSpectrogramGeometry.ts"
+      },
+      {
+        "fromSymbol": "validateSpectrogramGeometryInput",
+        "toSymbol": "validateTimeScale",
+        "callExpression": "validateTimeScale",
+        "sourcePath": "src/features/spectrogram/createSpectrogramGeometry.ts"
+      },
+      {
+        "fromSymbol": "validateSpectrogramGeometryInput",
+        "toSymbol": "validateSpectrumScale",
+        "callExpression": "validateSpectrumScale",
+        "sourcePath": "src/features/spectrogram/createSpectrogramGeometry.ts"
+      },
+      {
+        "fromSymbol": "src/features/spectrogram/createSpectrogramGeometry.ts",
+        "toSymbol": "validateFrameUnits",
+        "callExpression": "validateFrameUnits",
+        "sourcePath": "src/features/spectrogram/createSpectrogramGeometry.ts"
+      },
+      {
+        "fromSymbol": "src/features/spectrogram/processSpectrogram.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/spectrogram/processSpectrogram.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/spectrogram/processSpectrogram.test.ts",
+        "toSymbol": "processSpectrogram",
+        "callExpression": "processSpectrogram",
+        "sourcePath": "src/features/spectrogram/processSpectrogram.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/spectrogram/processSpectrogram.test.ts",
+        "toSymbol": "frequencyBins",
+        "callExpression": "frequencyBins",
+        "sourcePath": "src/features/spectrogram/processSpectrogram.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/spectrogram/processSpectrogram.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/spectrogram/processSpectrogram.test.ts"
+      },
+      {
+        "fromSymbol": "processSpectrogram",
+        "toSymbol": "validateHistory",
+        "callExpression": "validateHistory",
+        "sourcePath": "src/features/spectrogram/processSpectrogram.ts"
+      },
+      {
+        "fromSymbol": "processSpectrogram",
+        "toSymbol": "validateInputTimestamp",
+        "callExpression": "validateInputTimestamp",
+        "sourcePath": "src/features/spectrogram/processSpectrogram.ts"
+      },
+      {
+        "fromSymbol": "processSpectrogram",
+        "toSymbol": "processSpectrum",
+        "callExpression": "processSpectrum",
+        "sourcePath": "src/features/spectrogram/processSpectrogram.ts"
+      },
+      {
         "fromSymbol": "src/features/spectrumAnalyzer/createSpectrumGeometry.test.ts",
         "toSymbol": "test",
         "callExpression": "test",
@@ -2553,6 +3413,16 @@
         "sourcePath": "src/features/levelMeter/processLevelMeter.ts"
       },
       {
+        "fromSymbol": "processSpectrogram",
+        "toType": "SpectrogramFrameInput",
+        "sourcePath": "src/features/spectrogram/processSpectrogram.ts"
+      },
+      {
+        "fromSymbol": "processSpectrogram",
+        "toType": "SpectrogramHistory",
+        "sourcePath": "src/features/spectrogram/processSpectrogram.ts"
+      },
+      {
         "fromSymbol": "processSpectrum",
         "toType": "SpectrumFrequencyBins",
         "sourcePath": "src/features/spectrumAnalyzer/processSpectrum.ts"
@@ -2571,6 +3441,31 @@
         "fromSymbol": "downsampleWaveform",
         "toType": "WaveformData",
         "sourcePath": "src/features/waveform/downsampleWaveform.ts"
+      },
+      {
+        "fromSymbol": "SpectrogramFrame",
+        "toType": "SpectrumFrequencyBins",
+        "sourcePath": "src/types/spectrogram.ts"
+      },
+      {
+        "fromSymbol": "SpectrogramFrameInput",
+        "toType": "SpectrumInput",
+        "sourcePath": "src/types/spectrogram.ts"
+      },
+      {
+        "fromSymbol": "SpectrogramHistory",
+        "toType": "SpectrogramFrame",
+        "sourcePath": "src/types/spectrogram.ts"
+      },
+      {
+        "fromSymbol": "SpectrogramScales",
+        "toType": "SpectrogramTimeScale",
+        "sourcePath": "src/types/spectrogram.ts"
+      },
+      {
+        "fromSymbol": "SpectrogramScales",
+        "toType": "SpectrumScale",
+        "sourcePath": "src/types/spectrogram.ts"
       },
       {
         "fromSymbol": "SpectrumFrequencyBins",

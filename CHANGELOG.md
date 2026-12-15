@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0
+
+### Minor Changes
+
+- 4385a92: Add source-neutral bounded spectrogram processing and React Native/Web rendering.
+
 ## 0.4.0
 
 ### Minor Changes
