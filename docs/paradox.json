@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.3.0",
+      "value": "v0.4.0",
       "color": "cb3837"
     },
     {
@@ -113,6 +113,42 @@
       ]
     },
     {
+      "path": "src/features/spectrumAnalyzer/createSpectrumGeometry.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/spectrumAnalyzer/createSpectrumGeometry.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/spectrumAnalyzer/createSpectrumGeometry.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/spectrumAnalyzer.ts"
+      ],
+      "exports": [
+        "createSpectrumGeometry"
+      ]
+    },
+    {
+      "path": "src/features/spectrumAnalyzer/processSpectrum.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/spectrumAnalyzer/processSpectrum.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/spectrumAnalyzer/processSpectrum.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/spectrumAnalyzer.ts"
+      ],
+      "exports": [
+        "processSpectrum"
+      ]
+    },
+    {
       "path": "src/features/waveform/createWaveformGeometry.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -162,6 +198,12 @@
         "LevelMeterScale",
         "LevelMeterState",
         "processLevelMeter",
+        "processSpectrum",
+        "SpectrumFrequencyBin",
+        "SpectrumFrequencyBins",
+        "SpectrumInput",
+        "SpectrumSampledSignal",
+        "SpectrumScale",
         "WaveformChannelSamples",
         "WaveformColumn",
         "WaveformData",
@@ -178,6 +220,8 @@
       "exports": [
         "LevelMeter",
         "LevelMeterProps",
+        "SpectrumAnalyzer",
+        "SpectrumAnalyzerProps",
         "Waveform",
         "WaveformProps"
       ]
@@ -211,14 +255,33 @@
       ]
     },
     {
+      "path": "src/react-native/SpectrumAnalyzer.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": []
+    },
+    {
+      "path": "src/react-native/SpectrumAnalyzer.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/spectrumAnalyzer/createSpectrumGeometry.ts",
+        "src/react-native/types.ts"
+      ],
+      "exports": [
+        "SpectrumAnalyzer"
+      ]
+    },
+    {
       "path": "src/react-native/types.ts",
       "isEntrypoint": false,
       "dependencies": [
         "src/types/levelMeter.ts",
+        "src/types/spectrumAnalyzer.ts",
         "src/types/waveform.ts"
       ],
       "exports": [
         "LevelMeterProps",
+        "SpectrumAnalyzerProps",
         "WaveformProps"
       ]
     },
@@ -254,6 +317,18 @@
       ]
     },
     {
+      "path": "src/types/spectrumAnalyzer.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "SpectrumFrequencyBin",
+        "SpectrumFrequencyBins",
+        "SpectrumInput",
+        "SpectrumSampledSignal",
+        "SpectrumScale"
+      ]
+    },
+    {
       "path": "src/types/waveform.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -274,6 +349,8 @@
       "exports": [
         "LevelMeter",
         "LevelMeterProps",
+        "SpectrumAnalyzer",
+        "SpectrumAnalyzerProps",
         "Waveform",
         "WaveformProps"
       ]
@@ -627,6 +704,259 @@
       "structuredRows": []
     },
     {
+      "name": "processSpectrum",
+      "title": null,
+      "description": "Return supplied frequency bins unchanged or calculate one-sided magnitudes from a source-neutral sampled frame.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/spectrumAnalyzer/processSpectrum.ts",
+      "sourceLocation": {
+        "filePath": "src/features/spectrumAnalyzer/processSpectrum.ts",
+        "line": 4,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "SpectrumFrequencyBins",
+        "SpectrumInput"
+      ],
+      "signatures": [
+        {
+          "label": "(input: SpectrumInput) => SpectrumFrequencyBins",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "SpectrumInput",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "SpectrumFrequencyBins",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "SpectrumFrequencyBin",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/spectrumAnalyzer.ts",
+      "sourceLocation": {
+        "filePath": "src/types/spectrumAnalyzer.ts",
+        "line": 2,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "frequency",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "magnitude",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "SpectrumFrequencyBins",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/spectrumAnalyzer.ts",
+      "sourceLocation": {
+        "filePath": "src/types/spectrumAnalyzer.ts",
+        "line": 8,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "SpectrumFrequencyBin"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "bins",
+          "kind": "property",
+          "type": "readonly SpectrumFrequencyBin[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "frequencyUnit",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "kind",
+          "kind": "property",
+          "type": "\"frequency-bins\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "magnitudeUnit",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "SpectrumInput",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/spectrumAnalyzer.ts",
+      "sourceLocation": {
+        "filePath": "src/types/spectrumAnalyzer.ts",
+        "line": 24,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "SpectrumSampledSignal",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/spectrumAnalyzer.ts",
+      "sourceLocation": {
+        "filePath": "src/types/spectrumAnalyzer.ts",
+        "line": 16,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "kind",
+          "kind": "property",
+          "type": "\"samples\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "sampleRate",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "samples",
+          "kind": "property",
+          "type": "readonly number[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "valueUnit",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "SpectrumScale",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/spectrumAnalyzer.ts",
+      "sourceLocation": {
+        "filePath": "src/types/spectrumAnalyzer.ts",
+        "line": 27,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "maximum",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "minimum",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "mode",
+          "kind": "property",
+          "type": "\"linear\" | \"logarithmic\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "unit",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "WaveformChannelSamples",
       "title": null,
       "description": null,
@@ -971,6 +1301,149 @@
       }
     },
     {
+      "name": "createSpectrumGeometry",
+      "description": "Map source-neutral spectrum bins into bounded renderer bars using caller-selected frequency and magnitude scales.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/spectrumAnalyzer/createSpectrumGeometry.ts",
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "createDisplayBins",
+      "description": "Retain the greatest magnitude in each display column so geometry cannot exceed the available horizontal resolution.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/spectrumAnalyzer/createSpectrumGeometry.ts",
+        "line": 48,
+        "column": 1
+      }
+    },
+    {
+      "name": "getDisplayX",
+      "description": "Convert a frequency to its drawable display column while keeping the upper scale endpoint visible.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/spectrumAnalyzer/createSpectrumGeometry.ts",
+        "line": 70,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateSpectrumGeometryInput",
+      "description": "Reject ambiguous scales, incompatible units, and invalid renderer bounds before producing coordinates.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/spectrumAnalyzer/createSpectrumGeometry.ts",
+        "line": 79,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateScale",
+      "description": "Validate an explicit numeric scale, including the positive lower bound necessary for logarithmic mapping.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/spectrumAnalyzer/createSpectrumGeometry.ts",
+        "line": 100,
+        "column": 1
+      }
+    },
+    {
+      "name": "scaleValue",
+      "description": "Normalize and clip a value with the linear or logarithmic scale selected by the caller.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/spectrumAnalyzer/createSpectrumGeometry.ts",
+        "line": 119,
+        "column": 1
+      }
+    },
+    {
+      "name": "processSpectrum",
+      "description": "Return supplied frequency bins unchanged or calculate one-sided magnitudes from a source-neutral sampled frame.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/spectrumAnalyzer/processSpectrum.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateFrequencyBins",
+      "description": "Validate fully calculated bins before a renderer relies on their ordered finite values and explicit units.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/spectrumAnalyzer/processSpectrum.ts",
+        "line": 25,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateSampledSignal",
+      "description": "Validate a finite power-of-two frame because the local radix-two FFT requires that bounded shape.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/spectrumAnalyzer/processSpectrum.ts",
+        "line": 46,
+        "column": 1
+      }
+    },
+    {
+      "name": "transformRealSamples",
+      "description": "Transform a real-valued frame with a recursive radix-two FFT and retain its one-sided complex spectrum.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/spectrumAnalyzer/processSpectrum.ts",
+        "line": 69,
+        "column": 1
+      }
+    },
+    {
+      "name": "transformFft",
+      "description": "Split a power-of-two frame into even and odd samples before recombining their frequency coefficients.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/spectrumAnalyzer/processSpectrum.ts",
+        "line": 75,
+        "column": 1
+      }
+    },
+    {
+      "name": "normalizeMagnitude",
+      "description": "Convert one FFT coefficient to an amplitude-preserving one-sided magnitude.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/spectrumAnalyzer/processSpectrum.ts",
+        "line": 106,
+        "column": 1
+      }
+    },
+    {
+      "name": "isPowerOfTwo",
+      "description": "Recognize the bounded frame lengths supported by the radix-two transform.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/spectrumAnalyzer/processSpectrum.ts",
+        "line": 112,
+        "column": 1
+      }
+    },
+    {
       "name": "createWaveformGeometry",
       "description": "Convert bounded signal buckets into source-independent coordinates for a renderer.",
       "see": [],
@@ -1130,6 +1603,39 @@
       "see": [],
       "security": [],
       "sourceLocation": {
+        "filePath": "src/react-native/SpectrumAnalyzer.test.ts",
+        "line": 48,
+        "column": 1
+      }
+    },
+    {
+      "name": "isTestElement",
+      "description": "Identify element values emitted by the local React mock.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/react-native/SpectrumAnalyzer.test.ts",
+        "line": 54,
+        "column": 1
+      }
+    },
+    {
+      "name": "SpectrumAnalyzer",
+      "description": "Render source-neutral frequency bins with explicit scales using React Native primitives that also map to the web.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/react-native/SpectrumAnalyzer.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "asTestElement",
+      "description": "Narrow the mocked element structure used to inspect renderer output without a native runtime.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
         "filePath": "src/react-native/Waveform.test.ts",
         "line": 62,
         "column": 1
@@ -1262,6 +1768,14 @@
       "symbolName": "processLevelMeter",
       "description": "Measure source-neutral scalar or sample input and advance immutable RMS, peak, smoothing, and hold state.",
       "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "processSpectrum",
+      "sourcePath": "src/features/spectrumAnalyzer/processSpectrum.ts",
+      "symbolName": "processSpectrum",
+      "description": "Return supplied frequency bins unchanged or calculate one-sided magnitudes from a source-neutral sampled frame.",
+      "isReadme": false
     }
   ],
   "graphs": {
@@ -1278,6 +1792,11 @@
       },
       {
         "fromPath": "src/index.ts",
+        "toPath": "src/features/spectrumAnalyzer/processSpectrum.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
         "toPath": "src/features/waveform/downsampleWaveform.ts",
         "sourcePath": "src/index.ts"
       },
@@ -1288,12 +1807,22 @@
       },
       {
         "fromPath": "src/index.ts",
+        "toPath": "src/types/spectrumAnalyzer.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
         "toPath": "src/types/waveform.ts",
         "sourcePath": "src/index.ts"
       },
       {
         "fromPath": "src/react-native/index.ts",
         "toPath": "src/react-native/LevelMeter.ts",
+        "sourcePath": "src/react-native/index.ts"
+      },
+      {
+        "fromPath": "src/react-native/index.ts",
+        "toPath": "src/react-native/SpectrumAnalyzer.ts",
         "sourcePath": "src/react-native/index.ts"
       },
       {
@@ -1327,8 +1856,23 @@
         "sourcePath": "src/react-native/renderWaveformChannels.ts"
       },
       {
+        "fromPath": "src/react-native/SpectrumAnalyzer.ts",
+        "toPath": "src/features/spectrumAnalyzer/createSpectrumGeometry.ts",
+        "sourcePath": "src/react-native/SpectrumAnalyzer.ts"
+      },
+      {
+        "fromPath": "src/react-native/SpectrumAnalyzer.ts",
+        "toPath": "src/react-native/types.ts",
+        "sourcePath": "src/react-native/SpectrumAnalyzer.ts"
+      },
+      {
         "fromPath": "src/react-native/types.ts",
         "toPath": "src/types/levelMeter.ts",
+        "sourcePath": "src/react-native/types.ts"
+      },
+      {
+        "fromPath": "src/react-native/types.ts",
+        "toPath": "src/types/spectrumAnalyzer.ts",
         "sourcePath": "src/react-native/types.ts"
       },
       {
@@ -1354,6 +1898,11 @@
       {
         "fromPath": "src/web/index.ts",
         "toPath": "src/react-native/LevelMeter.ts",
+        "sourcePath": "src/web/index.ts"
+      },
+      {
+        "fromPath": "src/web/index.ts",
+        "toPath": "src/react-native/SpectrumAnalyzer.ts",
         "sourcePath": "src/web/index.ts"
       },
       {
@@ -1385,6 +1934,26 @@
         "fromPath": "src/features/levelMeter/processLevelMeter.ts",
         "toPath": "src/types/levelMeter.ts",
         "sourcePath": "src/features/levelMeter/processLevelMeter.ts"
+      },
+      {
+        "fromPath": "src/features/spectrumAnalyzer/createSpectrumGeometry.test.ts",
+        "toPath": "src/features/spectrumAnalyzer/createSpectrumGeometry.ts",
+        "sourcePath": "src/features/spectrumAnalyzer/createSpectrumGeometry.test.ts"
+      },
+      {
+        "fromPath": "src/features/spectrumAnalyzer/createSpectrumGeometry.ts",
+        "toPath": "src/types/spectrumAnalyzer.ts",
+        "sourcePath": "src/features/spectrumAnalyzer/createSpectrumGeometry.ts"
+      },
+      {
+        "fromPath": "src/features/spectrumAnalyzer/processSpectrum.test.ts",
+        "toPath": "src/features/spectrumAnalyzer/processSpectrum.ts",
+        "sourcePath": "src/features/spectrumAnalyzer/processSpectrum.test.ts"
+      },
+      {
+        "fromPath": "src/features/spectrumAnalyzer/processSpectrum.ts",
+        "toPath": "src/types/spectrumAnalyzer.ts",
+        "sourcePath": "src/features/spectrumAnalyzer/processSpectrum.ts"
       },
       {
         "fromPath": "src/features/waveform/createWaveformGeometry.ts",
@@ -1509,6 +2078,54 @@
         "toSymbol": "createElement",
         "callExpression": "createElement",
         "sourcePath": "src/react-native/renderWaveformChannels.ts"
+      },
+      {
+        "fromSymbol": "src/react-native/SpectrumAnalyzer.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/react-native/SpectrumAnalyzer.test.ts"
+      },
+      {
+        "fromSymbol": "src/react-native/SpectrumAnalyzer.test.ts",
+        "toSymbol": "asTestElement",
+        "callExpression": "asTestElement",
+        "sourcePath": "src/react-native/SpectrumAnalyzer.test.ts"
+      },
+      {
+        "fromSymbol": "src/react-native/SpectrumAnalyzer.test.ts",
+        "toSymbol": "SpectrumAnalyzer",
+        "callExpression": "SpectrumAnalyzer",
+        "sourcePath": "src/react-native/SpectrumAnalyzer.test.ts"
+      },
+      {
+        "fromSymbol": "src/react-native/SpectrumAnalyzer.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/react-native/SpectrumAnalyzer.test.ts"
+      },
+      {
+        "fromSymbol": "asTestElement",
+        "toSymbol": "isTestElement",
+        "callExpression": "isTestElement",
+        "sourcePath": "src/react-native/SpectrumAnalyzer.test.ts"
+      },
+      {
+        "fromSymbol": "SpectrumAnalyzer",
+        "toSymbol": "createSpectrumGeometry",
+        "callExpression": "createSpectrumGeometry",
+        "sourcePath": "src/react-native/SpectrumAnalyzer.ts"
+      },
+      {
+        "fromSymbol": "SpectrumAnalyzer",
+        "toSymbol": "createElement",
+        "callExpression": "createElement",
+        "sourcePath": "src/react-native/SpectrumAnalyzer.ts"
+      },
+      {
+        "fromSymbol": "src/react-native/SpectrumAnalyzer.ts",
+        "toSymbol": "createElement",
+        "callExpression": "createElement",
+        "sourcePath": "src/react-native/SpectrumAnalyzer.ts"
       },
       {
         "fromSymbol": "src/react-native/Waveform.test.ts",
@@ -1757,6 +2374,120 @@
         "sourcePath": "src/features/levelMeter/processLevelMeter.ts"
       },
       {
+        "fromSymbol": "src/features/spectrumAnalyzer/createSpectrumGeometry.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/spectrumAnalyzer/createSpectrumGeometry.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/spectrumAnalyzer/createSpectrumGeometry.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/spectrumAnalyzer/createSpectrumGeometry.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/spectrumAnalyzer/createSpectrumGeometry.test.ts",
+        "toSymbol": "createSpectrumGeometry",
+        "callExpression": "createSpectrumGeometry",
+        "sourcePath": "src/features/spectrumAnalyzer/createSpectrumGeometry.test.ts"
+      },
+      {
+        "fromSymbol": "createSpectrumGeometry",
+        "toSymbol": "validateSpectrumGeometryInput",
+        "callExpression": "validateSpectrumGeometryInput",
+        "sourcePath": "src/features/spectrumAnalyzer/createSpectrumGeometry.ts"
+      },
+      {
+        "fromSymbol": "createSpectrumGeometry",
+        "toSymbol": "createDisplayBins",
+        "callExpression": "createDisplayBins",
+        "sourcePath": "src/features/spectrumAnalyzer/createSpectrumGeometry.ts"
+      },
+      {
+        "fromSymbol": "src/features/spectrumAnalyzer/createSpectrumGeometry.ts",
+        "toSymbol": "scaleValue",
+        "callExpression": "scaleValue",
+        "sourcePath": "src/features/spectrumAnalyzer/createSpectrumGeometry.ts"
+      },
+      {
+        "fromSymbol": "src/features/spectrumAnalyzer/createSpectrumGeometry.ts",
+        "toSymbol": "getDisplayX",
+        "callExpression": "getDisplayX",
+        "sourcePath": "src/features/spectrumAnalyzer/createSpectrumGeometry.ts"
+      },
+      {
+        "fromSymbol": "getDisplayX",
+        "toSymbol": "scaleValue",
+        "callExpression": "scaleValue",
+        "sourcePath": "src/features/spectrumAnalyzer/createSpectrumGeometry.ts"
+      },
+      {
+        "fromSymbol": "validateSpectrumGeometryInput",
+        "toSymbol": "validateScale",
+        "callExpression": "validateScale",
+        "sourcePath": "src/features/spectrumAnalyzer/createSpectrumGeometry.ts"
+      },
+      {
+        "fromSymbol": "src/features/spectrumAnalyzer/processSpectrum.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/spectrumAnalyzer/processSpectrum.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/spectrumAnalyzer/processSpectrum.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/spectrumAnalyzer/processSpectrum.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/spectrumAnalyzer/processSpectrum.test.ts",
+        "toSymbol": "processSpectrum",
+        "callExpression": "processSpectrum",
+        "sourcePath": "src/features/spectrumAnalyzer/processSpectrum.test.ts"
+      },
+      {
+        "fromSymbol": "processSpectrum",
+        "toSymbol": "validateFrequencyBins",
+        "callExpression": "validateFrequencyBins",
+        "sourcePath": "src/features/spectrumAnalyzer/processSpectrum.ts"
+      },
+      {
+        "fromSymbol": "processSpectrum",
+        "toSymbol": "validateSampledSignal",
+        "callExpression": "validateSampledSignal",
+        "sourcePath": "src/features/spectrumAnalyzer/processSpectrum.ts"
+      },
+      {
+        "fromSymbol": "processSpectrum",
+        "toSymbol": "transformRealSamples",
+        "callExpression": "transformRealSamples",
+        "sourcePath": "src/features/spectrumAnalyzer/processSpectrum.ts"
+      },
+      {
+        "fromSymbol": "src/features/spectrumAnalyzer/processSpectrum.ts",
+        "toSymbol": "normalizeMagnitude",
+        "callExpression": "normalizeMagnitude",
+        "sourcePath": "src/features/spectrumAnalyzer/processSpectrum.ts"
+      },
+      {
+        "fromSymbol": "validateSampledSignal",
+        "toSymbol": "isPowerOfTwo",
+        "callExpression": "isPowerOfTwo",
+        "sourcePath": "src/features/spectrumAnalyzer/processSpectrum.ts"
+      },
+      {
+        "fromSymbol": "transformRealSamples",
+        "toSymbol": "transformFft",
+        "callExpression": "transformFft",
+        "sourcePath": "src/features/spectrumAnalyzer/processSpectrum.ts"
+      },
+      {
+        "fromSymbol": "transformFft",
+        "toSymbol": "transformFft",
+        "callExpression": "transformFft",
+        "sourcePath": "src/features/spectrumAnalyzer/processSpectrum.ts"
+      },
+      {
         "fromSymbol": "createWaveformGeometry",
         "toSymbol": "downsampleWaveform",
         "callExpression": "downsampleWaveform",
@@ -1822,6 +2553,16 @@
         "sourcePath": "src/features/levelMeter/processLevelMeter.ts"
       },
       {
+        "fromSymbol": "processSpectrum",
+        "toType": "SpectrumFrequencyBins",
+        "sourcePath": "src/features/spectrumAnalyzer/processSpectrum.ts"
+      },
+      {
+        "fromSymbol": "processSpectrum",
+        "toType": "SpectrumInput",
+        "sourcePath": "src/features/spectrumAnalyzer/processSpectrum.ts"
+      },
+      {
         "fromSymbol": "downsampleWaveform",
         "toType": "WaveformColumn",
         "sourcePath": "src/features/waveform/downsampleWaveform.ts"
@@ -1830,6 +2571,11 @@
         "fromSymbol": "downsampleWaveform",
         "toType": "WaveformData",
         "sourcePath": "src/features/waveform/downsampleWaveform.ts"
+      },
+      {
+        "fromSymbol": "SpectrumFrequencyBins",
+        "toType": "SpectrumFrequencyBin",
+        "sourcePath": "src/types/spectrumAnalyzer.ts"
       },
       {
         "fromSymbol": "WaveformSampledSignal",

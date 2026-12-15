@@ -14,6 +14,18 @@ graph TD
   module_src_features_levelMeter_processLevelMeter_ts["src/features/levelMeter/processLevelMeter.ts"]
   package__ankhorage_visualizations -.-> module_src_features_levelMeter_processLevelMeter_ts
   module_src_features_levelMeter_processLevelMeter_ts --> module_src_types_levelMeter_ts
+  module_src_features_spectrumAnalyzer_createSpectrumGeometry_test_ts["src/features/spectrumAnalyzer/createSpectrumGeometry.test.ts"]
+  package__ankhorage_visualizations -.-> module_src_features_spectrumAnalyzer_createSpectrumGeometry_test_ts
+  module_src_features_spectrumAnalyzer_createSpectrumGeometry_test_ts --> module_src_features_spectrumAnalyzer_createSpectrumGeometry_ts
+  module_src_features_spectrumAnalyzer_createSpectrumGeometry_ts["src/features/spectrumAnalyzer/createSpectrumGeometry.ts"]
+  package__ankhorage_visualizations -.-> module_src_features_spectrumAnalyzer_createSpectrumGeometry_ts
+  module_src_features_spectrumAnalyzer_createSpectrumGeometry_ts --> module_src_types_spectrumAnalyzer_ts
+  module_src_features_spectrumAnalyzer_processSpectrum_test_ts["src/features/spectrumAnalyzer/processSpectrum.test.ts"]
+  package__ankhorage_visualizations -.-> module_src_features_spectrumAnalyzer_processSpectrum_test_ts
+  module_src_features_spectrumAnalyzer_processSpectrum_test_ts --> module_src_features_spectrumAnalyzer_processSpectrum_ts
+  module_src_features_spectrumAnalyzer_processSpectrum_ts["src/features/spectrumAnalyzer/processSpectrum.ts"]
+  package__ankhorage_visualizations -.-> module_src_features_spectrumAnalyzer_processSpectrum_ts
+  module_src_features_spectrumAnalyzer_processSpectrum_ts --> module_src_types_spectrumAnalyzer_ts
   module_src_features_waveform_createWaveformGeometry_ts["src/features/waveform/createWaveformGeometry.ts"]
   package__ankhorage_visualizations -.-> module_src_features_waveform_createWaveformGeometry_ts
   module_src_features_waveform_createWaveformGeometry_ts --> module_src_features_waveform_downsampleWaveform_ts
@@ -40,9 +52,16 @@ graph TD
   package__ankhorage_visualizations -.-> module_src_react_native_renderWaveformChannels_ts
   module_src_react_native_renderWaveformChannels_ts --> module_src_features_waveform_createWaveformGeometry_ts
   module_src_react_native_renderWaveformChannels_ts --> module_src_types_waveform_ts
+  module_src_react_native_SpectrumAnalyzer_test_ts["src/react-native/SpectrumAnalyzer.test.ts"]
+  package__ankhorage_visualizations -.-> module_src_react_native_SpectrumAnalyzer_test_ts
+  module_src_react_native_SpectrumAnalyzer_ts["src/react-native/SpectrumAnalyzer.ts"]
+  package__ankhorage_visualizations -.-> module_src_react_native_SpectrumAnalyzer_ts
+  module_src_react_native_SpectrumAnalyzer_ts --> module_src_features_spectrumAnalyzer_createSpectrumGeometry_ts
+  module_src_react_native_SpectrumAnalyzer_ts --> module_src_react_native_types_ts
   module_src_react_native_types_ts["src/react-native/types.ts"]
   package__ankhorage_visualizations -.-> module_src_react_native_types_ts
   module_src_react_native_types_ts --> module_src_types_levelMeter_ts
+  module_src_react_native_types_ts --> module_src_types_spectrumAnalyzer_ts
   module_src_react_native_types_ts --> module_src_types_waveform_ts
   module_src_react_native_Waveform_test_ts["src/react-native/Waveform.test.ts"]
   package__ankhorage_visualizations -.-> module_src_react_native_Waveform_test_ts
@@ -53,6 +72,8 @@ graph TD
   module_src_react_native_Waveform_ts --> module_src_react_native_types_ts
   module_src_types_levelMeter_ts["src/types/levelMeter.ts"]
   package__ankhorage_visualizations -.-> module_src_types_levelMeter_ts
+  module_src_types_spectrumAnalyzer_ts["src/types/spectrumAnalyzer.ts"]
+  package__ankhorage_visualizations -.-> module_src_types_spectrumAnalyzer_ts
   module_src_types_waveform_ts["src/types/waveform.ts"]
   package__ankhorage_visualizations -.-> module_src_types_waveform_ts
   module_src_web_index_ts["src/web/index.ts"]

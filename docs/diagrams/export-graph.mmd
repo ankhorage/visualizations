@@ -3,6 +3,10 @@ graph LR
   module_src_features_levelMeter_createLevelMeterGeometry_ts["src/features/levelMeter/createLevelMeterGeometry.ts"]
   module_src_features_levelMeter_processLevelMeter_test_ts["src/features/levelMeter/processLevelMeter.test.ts"]
   module_src_features_levelMeter_processLevelMeter_ts["src/features/levelMeter/processLevelMeter.ts"]
+  module_src_features_spectrumAnalyzer_createSpectrumGeometry_test_ts["src/features/spectrumAnalyzer/createSpectrumGeometry.test.ts"]
+  module_src_features_spectrumAnalyzer_createSpectrumGeometry_ts["src/features/spectrumAnalyzer/createSpectrumGeometry.ts"]
+  module_src_features_spectrumAnalyzer_processSpectrum_test_ts["src/features/spectrumAnalyzer/processSpectrum.test.ts"]
+  module_src_features_spectrumAnalyzer_processSpectrum_ts["src/features/spectrumAnalyzer/processSpectrum.ts"]
   module_src_features_waveform_createWaveformGeometry_ts["src/features/waveform/createWaveformGeometry.ts"]
   module_src_features_waveform_downsampleWaveform_test_ts["src/features/waveform/downsampleWaveform.test.ts"]
   module_src_features_waveform_downsampleWaveform_ts["src/features/waveform/downsampleWaveform.ts"]
@@ -12,10 +16,13 @@ graph LR
   module_src_react_native_LevelMeter_test_ts["src/react-native/LevelMeter.test.ts"]
   module_src_react_native_LevelMeter_ts["src/react-native/LevelMeter.ts"]
   module_src_react_native_renderWaveformChannels_ts["src/react-native/renderWaveformChannels.ts"]
+  module_src_react_native_SpectrumAnalyzer_test_ts["src/react-native/SpectrumAnalyzer.test.ts"]
+  module_src_react_native_SpectrumAnalyzer_ts["src/react-native/SpectrumAnalyzer.ts"]
   module_src_react_native_types_ts["src/react-native/types.ts"]
   module_src_react_native_Waveform_test_ts["src/react-native/Waveform.test.ts"]
   module_src_react_native_Waveform_ts["src/react-native/Waveform.ts"]
   module_src_types_levelMeter_ts["src/types/levelMeter.ts"]
+  module_src_types_spectrumAnalyzer_ts["src/types/spectrumAnalyzer.ts"]
   module_src_types_waveform_ts["src/types/waveform.ts"]
   module_src_web_index_ts["src/web/index.ts"]
   export_downsampleWaveform["downsampleWaveform"]
@@ -39,6 +46,21 @@ graph LR
   export_processLevelMeter -.-> export_LevelMeterInput
   export_processLevelMeter -.-> export_LevelMeterProcessingOptions
   export_processLevelMeter -.-> export_LevelMeterState
+  export_processSpectrum["processSpectrum"]
+  module_src_features_spectrumAnalyzer_processSpectrum_ts --> export_processSpectrum
+  export_processSpectrum -.-> export_SpectrumFrequencyBins
+  export_processSpectrum -.-> export_SpectrumInput
+  export_SpectrumFrequencyBin["SpectrumFrequencyBin"]
+  module_src_types_spectrumAnalyzer_ts --> export_SpectrumFrequencyBin
+  export_SpectrumFrequencyBins["SpectrumFrequencyBins"]
+  module_src_types_spectrumAnalyzer_ts --> export_SpectrumFrequencyBins
+  export_SpectrumFrequencyBins -.-> export_SpectrumFrequencyBin
+  export_SpectrumInput["SpectrumInput"]
+  module_src_types_spectrumAnalyzer_ts --> export_SpectrumInput
+  export_SpectrumSampledSignal["SpectrumSampledSignal"]
+  module_src_types_spectrumAnalyzer_ts --> export_SpectrumSampledSignal
+  export_SpectrumScale["SpectrumScale"]
+  module_src_types_spectrumAnalyzer_ts --> export_SpectrumScale
   export_WaveformChannelSamples["WaveformChannelSamples"]
   module_src_types_waveform_ts --> export_WaveformChannelSamples
   export_WaveformColumn["WaveformColumn"]

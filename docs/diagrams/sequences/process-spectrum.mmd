@@ -1,0 +1,19 @@
+sequenceDiagram
+  participant participant_isPowerOfTwo as isPowerOfTwo
+  participant participant_processSpectrum as processSpectrum
+  participant participant_transformFft as transformFft
+  participant participant_transformRealSamples as transformRealSamples
+  participant participant_validateFrequencyBins as validateFrequencyBins
+  participant participant_validateSampledSignal as validateSampledSignal
+  participant_processSpectrum->>participant_validateFrequencyBins: validateFrequencyBins()
+  participant_validateFrequencyBins-->>participant_processSpectrum: return
+  participant_processSpectrum->>participant_validateSampledSignal: validateSampledSignal()
+  participant_validateSampledSignal->>participant_isPowerOfTwo: isPowerOfTwo()
+  participant_isPowerOfTwo-->>participant_validateSampledSignal: return
+  participant_validateSampledSignal-->>participant_processSpectrum: return
+  participant_processSpectrum->>participant_transformRealSamples: transformRealSamples()
+  participant_transformRealSamples->>participant_transformFft: transformFft()
+  participant_transformFft->>participant_transformFft: transformFft()
+  participant_transformFft-->>participant_transformFft: return
+  participant_transformFft-->>participant_transformRealSamples: return
+  participant_transformRealSamples-->>participant_processSpectrum: return

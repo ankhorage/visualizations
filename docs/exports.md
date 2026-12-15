@@ -108,6 +108,84 @@ Measure source-neutral scalar or sample input and advance immutable RMS, peak, s
   - previous: `LevelMeterState | undefined` (optional)
   - returns: `LevelMeterState`
 
+## processSpectrum
+
+Kind: `function`
+Module: `src/features/spectrumAnalyzer/processSpectrum.ts`
+Source: `src/features/spectrumAnalyzer/processSpectrum.ts:4:1`
+
+Return supplied frequency bins unchanged or calculate one-sided magnitudes from a source-neutral sampled frame.
+
+### Signatures
+
+- `(input: SpectrumInput) => SpectrumFrequencyBins`
+  - input: `SpectrumInput`
+  - returns: `SpectrumFrequencyBins`
+
+## SpectrumFrequencyBin
+
+Kind: `type`
+Module: `src/types/spectrumAnalyzer.ts`
+Source: `src/types/spectrumAnalyzer.ts:2:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| frequency | property | `number` | yes |  |
+| magnitude | property | `number` | yes |  |
+
+## SpectrumFrequencyBins
+
+Kind: `type`
+Module: `src/types/spectrumAnalyzer.ts`
+Source: `src/types/spectrumAnalyzer.ts:8:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| bins | property | `readonly SpectrumFrequencyBin[]` | yes |  |
+| frequencyUnit | property | `string` | yes |  |
+| kind | property | `"frequency-bins"` | yes |  |
+| magnitudeUnit | property | `string` | yes |  |
+
+## SpectrumInput
+
+Kind: `unknown`
+Module: `src/types/spectrumAnalyzer.ts`
+Source: `src/types/spectrumAnalyzer.ts:24:1`
+
+## SpectrumSampledSignal
+
+Kind: `type`
+Module: `src/types/spectrumAnalyzer.ts`
+Source: `src/types/spectrumAnalyzer.ts:16:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| kind | property | `"samples"` | yes |  |
+| sampleRate | property | `number` | yes |  |
+| samples | property | `readonly number[]` | yes |  |
+| valueUnit | property | `string` | yes |  |
+
+## SpectrumScale
+
+Kind: `type`
+Module: `src/types/spectrumAnalyzer.ts`
+Source: `src/types/spectrumAnalyzer.ts:27:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| maximum | property | `number` | yes |  |
+| minimum | property | `number` | yes |  |
+| mode | property | `"linear" \| "logarithmic"` | yes |  |
+| unit | property | `string` | yes |  |
+
 ## WaveformChannelSamples
 
 Kind: `unknown`

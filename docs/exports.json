@@ -346,6 +346,259 @@
     "structuredRows": []
   },
   {
+    "name": "processSpectrum",
+    "title": null,
+    "description": "Return supplied frequency bins unchanged or calculate one-sided magnitudes from a source-neutral sampled frame.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/spectrumAnalyzer/processSpectrum.ts",
+    "sourceLocation": {
+      "filePath": "src/features/spectrumAnalyzer/processSpectrum.ts",
+      "line": 4,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "SpectrumFrequencyBins",
+      "SpectrumInput"
+    ],
+    "signatures": [
+      {
+        "label": "(input: SpectrumInput) => SpectrumFrequencyBins",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "SpectrumInput",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "SpectrumFrequencyBins",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "SpectrumFrequencyBin",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/spectrumAnalyzer.ts",
+    "sourceLocation": {
+      "filePath": "src/types/spectrumAnalyzer.ts",
+      "line": 2,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "frequency",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "magnitude",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "SpectrumFrequencyBins",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/spectrumAnalyzer.ts",
+    "sourceLocation": {
+      "filePath": "src/types/spectrumAnalyzer.ts",
+      "line": 8,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "SpectrumFrequencyBin"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "bins",
+        "kind": "property",
+        "type": "readonly SpectrumFrequencyBin[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "frequencyUnit",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"frequency-bins\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "magnitudeUnit",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "SpectrumInput",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/spectrumAnalyzer.ts",
+    "sourceLocation": {
+      "filePath": "src/types/spectrumAnalyzer.ts",
+      "line": 24,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "SpectrumSampledSignal",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/spectrumAnalyzer.ts",
+    "sourceLocation": {
+      "filePath": "src/types/spectrumAnalyzer.ts",
+      "line": 16,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"samples\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "sampleRate",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "samples",
+        "kind": "property",
+        "type": "readonly number[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "valueUnit",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "SpectrumScale",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/spectrumAnalyzer.ts",
+    "sourceLocation": {
+      "filePath": "src/types/spectrumAnalyzer.ts",
+      "line": 27,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "maximum",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "minimum",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "mode",
+        "kind": "property",
+        "type": "\"linear\" | \"logarithmic\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "unit",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "WaveformChannelSamples",
     "title": null,
     "description": null,
