@@ -17,7 +17,7 @@ export function renderVisualization({
       accessible: true,
       style: [{ height, overflow: 'hidden', position: 'relative', width }, style],
     },
-    ...children,
+    children,
   );
 }
 

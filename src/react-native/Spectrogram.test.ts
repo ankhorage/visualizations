@@ -46,10 +46,19 @@ test('renders bounded caller-colored time-frequency geometry', () => {
       width: 100,
     }),
   );
-  const cell = asTestElement(spectrogram.children[0]);
+  const cells = asTestElements(spectrogram.children[0]);
+  const [cell] = cells;
 
+  expect(spectrogram.children).toHaveLength(1);
+  expect(cell).toBeDefined();
   expect(cell.props.style).toMatchObject({ backgroundColor: '#high', left: 99, top: 0 });
 });
+
+/*** Narrow the keyed children collection passed directly to React without expanding its argument list. */
+function asTestElements(value: unknown): readonly TestElement[] {
+  if (!Array.isArray(value)) throw new TypeError('Expected a mocked React element collection.');
+  return value.map(asTestElement);
+}
 
 /*** Narrow the mocked element structure used to inspect renderer output without a native runtime. */
 function asTestElement(value: unknown): TestElement {
