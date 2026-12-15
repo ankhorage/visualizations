@@ -1,4 +1,5 @@
 export { processLevelMeter } from './features/levelMeter/processLevelMeter.js';
+export { processSpectrogram } from './features/spectrogram/processSpectrogram.js';
 export { processSpectrum } from './features/spectrumAnalyzer/processSpectrum.js';
 export { downsampleWaveform } from './features/waveform/downsampleWaveform.js';
 export type {
@@ -9,6 +10,14 @@ export type {
   LevelMeterScale,
   LevelMeterState,
 } from './types/levelMeter.js';
+export type {
+  SpectrogramColorMapping,
+  SpectrogramFrame,
+  SpectrogramFrameInput,
+  SpectrogramHistory,
+  SpectrogramScales,
+  SpectrogramTimeScale,
+} from './types/spectrogram.js';
 export type {
   SpectrumFrequencyBin,
   SpectrumFrequencyBins,

@@ -17,3 +17,7 @@ test('exposes level-meter processing without a renderer dependency', () => {
 test('exposes spectrum processing without a renderer dependency', () => {
   expect(entrypoint.processSpectrum).toBeDefined();
 });
+
+test('exposes bounded spectrogram processing without a renderer dependency', () => {
+  expect(entrypoint.processSpectrogram).toBeDefined();
+});

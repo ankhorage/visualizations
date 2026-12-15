@@ -1,6 +1,11 @@
 import type { StyleProp, ViewStyle } from 'react-native';
 
 import type { LevelMeterScale, LevelMeterState } from '../types/levelMeter.js';
+import type {
+  SpectrogramColorMapping,
+  SpectrogramHistory,
+  SpectrogramScales,
+} from '../types/spectrogram.js';
 import type { SpectrumFrequencyBins, SpectrumScale } from '../types/spectrumAnalyzer.js';
 import type { WaveformData, WaveformRange, WaveformStyle } from '../types/waveform.js';
 
@@ -14,6 +19,17 @@ export interface SpectrumAnalyzerProps {
   readonly width: number;
   readonly barGap?: number;
   readonly color?: string;
+  readonly style?: StyleProp<ViewStyle>;
+}
+
+/** Props for the source-neutral React Native Spectrogram renderer. */
+export interface SpectrogramProps {
+  readonly accessibilityLabel: string;
+  readonly colorMapping: SpectrogramColorMapping;
+  readonly data: SpectrogramHistory;
+  readonly height: number;
+  readonly scales: SpectrogramScales;
+  readonly width: number;
   readonly style?: StyleProp<ViewStyle>;
 }
 
