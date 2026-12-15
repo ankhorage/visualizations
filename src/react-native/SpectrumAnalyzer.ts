@@ -3,6 +3,7 @@ import { View } from 'react-native';
 
 import { createSpectrumGeometry } from '../features/spectrumAnalyzer/createSpectrumGeometry.js';
 
+import { renderVisualization } from './renderVisualization.js';
 import type { SpectrumAnalyzerProps } from './types.js';
 
 /*** Render source-neutral frequency bins with explicit scales using React Native primitives that also map to the web. */
@@ -15,18 +16,9 @@ export function SpectrumAnalyzer(props: SpectrumAnalyzerProps) {
     props.height,
   );
 
-  return createElement(
-    View,
-    {
-      accessibilityLabel: props.accessibilityLabel,
-      accessibilityRole: 'image',
-      accessible: true,
-      style: [
-        { height: props.height, overflow: 'hidden', position: 'relative', width: props.width },
-        props.style,
-      ],
-    },
-    ...geometry.bars.map((bar, index) =>
+  return renderVisualization({
+    accessibilityLabel: props.accessibilityLabel,
+    children: geometry.bars.map((bar, index) =>
       createElement(View, {
         key: `spectrum-bar-${index}`,
         pointerEvents: 'none',
@@ -40,5 +32,8 @@ export function SpectrumAnalyzer(props: SpectrumAnalyzerProps) {
         },
       }),
     ),
-  );
+    height: props.height,
+    style: props.style,
+    width: props.width,
+  });
 }

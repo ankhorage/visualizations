@@ -38,11 +38,18 @@ test('renders geometry from caller-supplied spectrum bins and explicit scales', 
       width: 100,
     }),
   );
-  const bars = spectrum.children.map(asTestElement);
+  const bars = asTestElements(spectrum.children[0]);
 
+  expect(spectrum.children).toHaveLength(1);
   expect(bars[0]?.props.style).toMatchObject({ backgroundColor: '#spectrum', height: 0, left: 0 });
   expect(bars[1]?.props.style).toMatchObject({ height: 20, left: 99, top: 0 });
 });
+
+/*** Narrow the keyed children collection passed directly to React without expanding its argument list. */
+function asTestElements(value: unknown): readonly TestElement[] {
+  if (!Array.isArray(value)) throw new TypeError('Expected a mocked React element collection.');
+  return value.map(asTestElement);
+}
 
 /*** Narrow the mocked element structure used to inspect renderer output without a native runtime. */
 function asTestElement(value: unknown): TestElement {
