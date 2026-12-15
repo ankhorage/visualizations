@@ -1,7 +1,21 @@
 import type { StyleProp, ViewStyle } from 'react-native';
 
 import type { LevelMeterScale, LevelMeterState } from '../types/levelMeter.js';
+import type { SpectrumFrequencyBins, SpectrumScale } from '../types/spectrumAnalyzer.js';
 import type { WaveformData, WaveformRange, WaveformStyle } from '../types/waveform.js';
+
+/** Props for the source-neutral React Native SpectrumAnalyzer renderer. */
+export interface SpectrumAnalyzerProps {
+  readonly accessibilityLabel: string;
+  readonly data: SpectrumFrequencyBins;
+  readonly frequencyScale: SpectrumScale;
+  readonly height: number;
+  readonly magnitudeScale: SpectrumScale;
+  readonly width: number;
+  readonly barGap?: number;
+  readonly color?: string;
+  readonly style?: StyleProp<ViewStyle>;
+}
 
 /** Props for the controlled source-neutral React Native Waveform renderer. */
 export interface WaveformProps {

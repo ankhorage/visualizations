@@ -1,4 +1,5 @@
 export { processLevelMeter } from './features/levelMeter/processLevelMeter.js';
+export { processSpectrum } from './features/spectrumAnalyzer/processSpectrum.js';
 export { downsampleWaveform } from './features/waveform/downsampleWaveform.js';
 export type {
   LevelMeterInput,
@@ -8,6 +9,13 @@ export type {
   LevelMeterScale,
   LevelMeterState,
 } from './types/levelMeter.js';
+export type {
+  SpectrumFrequencyBin,
+  SpectrumFrequencyBins,
+  SpectrumInput,
+  SpectrumSampledSignal,
+  SpectrumScale,
+} from './types/spectrumAnalyzer.js';
 export type {
   WaveformChannelSamples,
   WaveformColumn,

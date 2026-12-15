@@ -13,3 +13,7 @@ test('exposes waveform processing without a renderer dependency', () => {
 test('exposes level-meter processing without a renderer dependency', () => {
   expect(entrypoint.processLevelMeter).toBeDefined();
 });
+
+test('exposes spectrum processing without a renderer dependency', () => {
+  expect(entrypoint.processSpectrum).toBeDefined();
+});
