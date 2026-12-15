@@ -91,7 +91,7 @@ function createWaveformContent(
         variant: props.variant ?? 'bars',
       }),
     ),
-    renderOverlay(progress, 0, progress, props.width, props.height, overlayColor),
+    renderOverlay(0, progress, progress, props.width, props.height, overlayColor),
     renderOverlay(
       props.range === undefined ? undefined : clampProgress(props.range.start),
       props.range === undefined ? undefined : clampProgress(props.range.end),

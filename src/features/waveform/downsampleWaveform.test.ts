@@ -34,3 +34,22 @@ test('keeps sampled signals source-neutral and bounds every channel independentl
 test('rejects an unbounded or invalid display limit', () => {
   expect(() => downsampleWaveform({ channels: [[]], kind: 'static' }, 0)).toThrow(RangeError);
 });
+
+test('accumulates a large bucket without spreading and ignores non-finite samples', () => {
+  const samples = Array.from({ length: 200_000 }, (_, index) => index - 100_000);
+  samples[10] = Number.NaN;
+  samples[20] = Number.NEGATIVE_INFINITY;
+  samples[30] = Number.POSITIVE_INFINITY;
+
+  expect(downsampleWaveform({ channels: [samples], kind: 'static' }, 1)).toEqual([
+    [
+      {
+        end: 200_000,
+        maximum: 99_999,
+        mean: 0.9997149957249358,
+        minimum: -100_000,
+        start: 0,
+      },
+    ],
+  ]);
+});

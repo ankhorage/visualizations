@@ -22,15 +22,32 @@ function downsampleChannel(
   return Array.from({ length: columnCount }, (_, index) => {
     const start = Math.floor((index * channel.length) / columnCount);
     const end = Math.floor(((index + 1) * channel.length) / columnCount);
-    const samples = channel.slice(start, end).filter(Number.isFinite);
-    const total = samples.reduce((sum, sample) => sum + sample, 0);
-
-    return {
-      end,
-      maximum: samples.length === 0 ? 0 : Math.max(...samples),
-      mean: samples.length === 0 ? 0 : total / samples.length,
-      minimum: samples.length === 0 ? 0 : Math.min(...samples),
-      start,
-    };
+    return downsampleBucket(channel, start, end);
   });
+}
+
+/*** Accumulate one bucket without allocating or spreading its potentially large sample set. */
+function downsampleBucket(channel: readonly number[], start: number, end: number): WaveformColumn {
+  let count = 0;
+  let maximum = Number.NEGATIVE_INFINITY;
+  let minimum = Number.POSITIVE_INFINITY;
+  let total = 0;
+
+  for (let index = start; index < end; index += 1) {
+    const sample = channel.at(index);
+    if (sample === undefined || !Number.isFinite(sample)) continue;
+
+    count += 1;
+    maximum = Math.max(maximum, sample);
+    minimum = Math.min(minimum, sample);
+    total += sample;
+  }
+
+  return {
+    end,
+    maximum: count === 0 ? 0 : maximum,
+    mean: count === 0 ? 0 : total / count,
+    minimum: count === 0 ? 0 : minimum,
+    start,
+  };
 }
