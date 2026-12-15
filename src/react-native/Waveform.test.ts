@@ -38,6 +38,24 @@ test('renders a zero-based progress overlay independently from the selected rang
   expect(overlays).toHaveLength(2);
   expect(overlays[0]?.props.style).toMatchObject({ left: 0, opacity: 0.12, width: 75 });
   expect(overlays[1]?.props.style).toMatchObject({ left: 20, opacity: 0.2, width: 30 });
+
+  const rangeOnlyWaveform = asTestElement(
+    Waveform({
+      accessibilityLabel: 'Waveform',
+      data: { channels: [[-1, 0, 1]], kind: 'static' },
+      height: 20,
+      progressColor: '#overlay',
+      range: { end: 0.5, start: 0.2 },
+      width: 100,
+    }),
+  );
+  const rangeOnlyContent = asTestElement(rangeOnlyWaveform.children[0]);
+  const rangeOnlyOverlays = rangeOnlyContent.children
+    .filter(isTestElement)
+    .filter((child) => child.props.style?.backgroundColor === '#overlay');
+
+  expect(rangeOnlyOverlays).toHaveLength(1);
+  expect(rangeOnlyOverlays[0]?.props.style).toMatchObject({ left: 20, opacity: 0.2, width: 30 });
 });
 
 /*** Narrow the mocked element structure used to inspect renderer output without a native runtime. */
