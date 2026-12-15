@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/visualizations",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Source-independent cross-platform signal visualization processing and renderers.",
   "keywords": [
     "react",

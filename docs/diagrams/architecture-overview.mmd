@@ -1,0 +1,38 @@
+graph TD
+  package__ankhorage_visualizations["Ankhorage Visualizations"]
+  entrypoint_src_index_ts["src/index.ts"]
+  package__ankhorage_visualizations --> entrypoint_src_index_ts
+  module_src_features_waveform_createWaveformGeometry_ts["src/features/waveform/createWaveformGeometry.ts"]
+  package__ankhorage_visualizations -.-> module_src_features_waveform_createWaveformGeometry_ts
+  module_src_features_waveform_createWaveformGeometry_ts --> module_src_features_waveform_downsampleWaveform_ts
+  module_src_features_waveform_createWaveformGeometry_ts --> module_src_types_waveform_ts
+  module_src_features_waveform_downsampleWaveform_test_ts["src/features/waveform/downsampleWaveform.test.ts"]
+  package__ankhorage_visualizations -.-> module_src_features_waveform_downsampleWaveform_test_ts
+  module_src_features_waveform_downsampleWaveform_test_ts --> module_src_features_waveform_downsampleWaveform_ts
+  module_src_features_waveform_downsampleWaveform_ts["src/features/waveform/downsampleWaveform.ts"]
+  package__ankhorage_visualizations -.-> module_src_features_waveform_downsampleWaveform_ts
+  module_src_features_waveform_downsampleWaveform_ts --> module_src_types_waveform_ts
+  module_src_index_test_ts["src/index.test.ts"]
+  package__ankhorage_visualizations -.-> module_src_index_test_ts
+  module_src_index_test_ts --> module_src_index_ts
+  module_src_index_ts["src/index.ts"]
+  module_src_react_native_index_ts["src/react-native/index.ts"]
+  package__ankhorage_visualizations -.-> module_src_react_native_index_ts
+  module_src_react_native_renderWaveformChannels_ts["src/react-native/renderWaveformChannels.ts"]
+  package__ankhorage_visualizations -.-> module_src_react_native_renderWaveformChannels_ts
+  module_src_react_native_renderWaveformChannels_ts --> module_src_features_waveform_createWaveformGeometry_ts
+  module_src_react_native_renderWaveformChannels_ts --> module_src_types_waveform_ts
+  module_src_react_native_types_ts["src/react-native/types.ts"]
+  package__ankhorage_visualizations -.-> module_src_react_native_types_ts
+  module_src_react_native_types_ts --> module_src_types_waveform_ts
+  module_src_react_native_Waveform_test_ts["src/react-native/Waveform.test.ts"]
+  package__ankhorage_visualizations -.-> module_src_react_native_Waveform_test_ts
+  module_src_react_native_Waveform_ts["src/react-native/Waveform.ts"]
+  package__ankhorage_visualizations -.-> module_src_react_native_Waveform_ts
+  module_src_react_native_Waveform_ts --> module_src_features_waveform_createWaveformGeometry_ts
+  module_src_react_native_Waveform_ts --> module_src_react_native_renderWaveformChannels_ts
+  module_src_react_native_Waveform_ts --> module_src_react_native_types_ts
+  module_src_types_waveform_ts["src/types/waveform.ts"]
+  package__ankhorage_visualizations -.-> module_src_types_waveform_ts
+  module_src_web_index_ts["src/web/index.ts"]
+  package__ankhorage_visualizations -.-> module_src_web_index_ts

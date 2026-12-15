@@ -1,0 +1,1154 @@
+{
+  "packageName": "Ankhorage Visualizations",
+  "packageId": "@ankhorage/visualizations",
+  "description": "Source-independent cross-platform signal visualization processing and renderers.",
+  "purpose": "Provide standalone reusable signal visualizations without playback or source dependencies.",
+  "productDocumentation": null,
+  "collaborators": true,
+  "donation": {
+    "account": "ankhorage"
+  },
+  "badges": [
+    {
+      "id": "license",
+      "label": "license",
+      "value": "MIT",
+      "color": "2563eb"
+    },
+    {
+      "id": "npm",
+      "label": "npm",
+      "value": "v0.2.0",
+      "color": "cb3837"
+    },
+    {
+      "id": "runtime",
+      "label": "runtime",
+      "value": "bun",
+      "color": "f59e0b"
+    },
+    {
+      "id": "typescript",
+      "label": "typescript",
+      "value": "strict",
+      "color": "2563eb"
+    },
+    {
+      "id": "eslint",
+      "label": "eslint",
+      "value": "configured",
+      "color": "2563eb"
+    },
+    {
+      "id": "prettier",
+      "label": "prettier",
+      "value": "configured",
+      "color": "2563eb"
+    },
+    {
+      "id": "build",
+      "label": "build",
+      "value": "checked",
+      "color": "0a7f3f"
+    },
+    {
+      "id": "tests",
+      "label": "tests",
+      "value": "configured",
+      "color": "6f42c1"
+    },
+    {
+      "id": "docs",
+      "label": "paradox",
+      "value": "canonical",
+      "color": "0a7f3f"
+    }
+  ],
+  "usage": {
+    "packageName": "@ankhorage/visualizations",
+    "command": null
+  },
+  "usageEntries": [],
+  "exampleCount": 0,
+  "findings": [],
+  "config": null,
+  "entrypoints": [
+    "src/index.ts"
+  ],
+  "modules": [
+    {
+      "path": "src/features/waveform/createWaveformGeometry.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/waveform/downsampleWaveform.ts",
+        "src/types/waveform.ts"
+      ],
+      "exports": [
+        "createWaveformGeometry"
+      ]
+    },
+    {
+      "path": "src/features/waveform/downsampleWaveform.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/waveform/downsampleWaveform.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/waveform/downsampleWaveform.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/waveform.ts"
+      ],
+      "exports": [
+        "downsampleWaveform"
+      ]
+    },
+    {
+      "path": "src/index.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/index.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/index.ts",
+      "isEntrypoint": true,
+      "dependencies": [],
+      "exports": [
+        "downsampleWaveform",
+        "WaveformChannelSamples",
+        "WaveformColumn",
+        "WaveformData",
+        "WaveformRange",
+        "WaveformSampledSignal",
+        "WaveformStaticSignal",
+        "WaveformStyle"
+      ]
+    },
+    {
+      "path": "src/react-native/index.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "Waveform",
+        "WaveformProps"
+      ]
+    },
+    {
+      "path": "src/react-native/renderWaveformChannels.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/waveform/createWaveformGeometry.ts",
+        "src/types/waveform.ts"
+      ],
+      "exports": [
+        "renderWaveformChannels"
+      ]
+    },
+    {
+      "path": "src/react-native/types.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/waveform.ts"
+      ],
+      "exports": [
+        "WaveformProps"
+      ]
+    },
+    {
+      "path": "src/react-native/Waveform.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": []
+    },
+    {
+      "path": "src/react-native/Waveform.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/waveform/createWaveformGeometry.ts",
+        "src/react-native/renderWaveformChannels.ts",
+        "src/react-native/types.ts"
+      ],
+      "exports": [
+        "Waveform"
+      ]
+    },
+    {
+      "path": "src/types/waveform.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "WaveformChannelSamples",
+        "WaveformColumn",
+        "WaveformData",
+        "WaveformRange",
+        "WaveformSampledSignal",
+        "WaveformStaticSignal",
+        "WaveformStyle"
+      ]
+    },
+    {
+      "path": "src/web/index.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "Waveform",
+        "WaveformProps"
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "name": "downsampleWaveform",
+      "title": null,
+      "description": "Bound each signal channel to display buckets while retaining extrema and mean values.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/waveform/downsampleWaveform.ts",
+      "sourceLocation": {
+        "filePath": "src/features/waveform/downsampleWaveform.ts",
+        "line": 4,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "WaveformColumn",
+        "WaveformData"
+      ],
+      "signatures": [
+        {
+          "label": "(waveform: WaveformData, maximumColumns: number) => readonly (readonly WaveformColumn[])[]",
+          "parameters": [
+            {
+              "name": "maximumColumns",
+              "type": "number",
+              "required": true,
+              "description": null
+            },
+            {
+              "name": "waveform",
+              "type": "WaveformData",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "readonly (readonly WaveformColumn[])[]",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "WaveformChannelSamples",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/waveform.ts",
+      "sourceLocation": {
+        "filePath": "src/types/waveform.ts",
+        "line": 2,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "WaveformColumn",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/waveform.ts",
+      "sourceLocation": {
+        "filePath": "src/types/waveform.ts",
+        "line": 22,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "end",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "maximum",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "mean",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "minimum",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "start",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "WaveformData",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/waveform.ts",
+      "sourceLocation": {
+        "filePath": "src/types/waveform.ts",
+        "line": 19,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "WaveformRange",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/waveform.ts",
+      "sourceLocation": {
+        "filePath": "src/types/waveform.ts",
+        "line": 31,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "end",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "start",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "WaveformSampledSignal",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/waveform.ts",
+      "sourceLocation": {
+        "filePath": "src/types/waveform.ts",
+        "line": 11,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "WaveformChannelSamples"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "channels",
+          "kind": "property",
+          "type": "readonly WaveformChannelSamples[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "kind",
+          "kind": "property",
+          "type": "\"sampled\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "sampleRate",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "timestamp",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "WaveformStaticSignal",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/waveform.ts",
+      "sourceLocation": {
+        "filePath": "src/types/waveform.ts",
+        "line": 5,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "WaveformChannelSamples"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "channels",
+          "kind": "property",
+          "type": "readonly WaveformChannelSamples[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "kind",
+          "kind": "property",
+          "type": "\"static\"",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "WaveformStyle",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/waveform.ts",
+      "sourceLocation": {
+        "filePath": "src/types/waveform.ts",
+        "line": 37,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    }
+  ],
+  "components": [],
+  "sourceFunctions": [
+    {
+      "name": "createWaveformGeometry",
+      "description": "Convert bounded signal buckets into source-independent coordinates for a renderer.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/waveform/createWaveformGeometry.ts",
+        "line": 22,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveWaveformExtent",
+      "description": "Find a stable display extent across every channel so their scales remain comparable.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/waveform/createWaveformGeometry.ts",
+        "line": 45,
+        "column": 1
+      }
+    },
+    {
+      "name": "valueToY",
+      "description": "Map a scalar sample value into a top-origin renderer coordinate.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/waveform/createWaveformGeometry.ts",
+        "line": 61,
+        "column": 1
+      }
+    },
+    {
+      "name": "downsampleWaveform",
+      "description": "Bound each signal channel to display buckets while retaining extrema and mean values.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/waveform/downsampleWaveform.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "downsampleChannel",
+      "description": "Reduce one channel without allocating more buckets than its source or configured display bound.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/waveform/downsampleWaveform.ts",
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "downsampleBucket",
+      "description": "Accumulate one bucket without allocating or spreading its potentially large sample set.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/waveform/downsampleWaveform.ts",
+        "line": 30,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderWaveformChannels",
+      "description": "Draw one signal channel in its own vertical band with the selected waveform style.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/react-native/renderWaveformChannels.ts",
+        "line": 20,
+        "column": 1
+      }
+    },
+    {
+      "name": "scaleChannelY",
+      "description": "Scale full-renderer coordinates into an individual channel band.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/react-native/renderWaveformChannels.ts",
+        "line": 70,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderBarColumn",
+      "description": "Render one extrema-preserving bar.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/react-native/renderWaveformChannels.ts",
+        "line": 75,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderFilledColumn",
+      "description": "Render one filled mean-to-baseline column.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/react-native/renderWaveformChannels.ts",
+        "line": 99,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderLineColumn",
+      "description": "Connect adjacent mean points with a thin React Native line segment.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/react-native/renderWaveformChannels.ts",
+        "line": 126,
+        "column": 1
+      }
+    },
+    {
+      "name": "asTestElement",
+      "description": "Narrow the mocked element structure used to inspect renderer output without a native runtime.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/react-native/Waveform.test.ts",
+        "line": 62,
+        "column": 1
+      }
+    },
+    {
+      "name": "isTestElement",
+      "description": "Identify element values emitted by the local React mock.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/react-native/Waveform.test.ts",
+        "line": 68,
+        "column": 1
+      }
+    },
+    {
+      "name": "Waveform",
+      "description": "Render a bounded source-neutral waveform using React Native primitives that also map to the web.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/react-native/Waveform.ts",
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "createInteractionProps",
+      "description": "Compose press and accessibility handlers that emit, but never own, controlled signal state.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/react-native/Waveform.ts",
+        "line": 45,
+        "column": 1
+      }
+    },
+    {
+      "name": "createWaveformContent",
+      "description": "Compose rendered signal, controlled overlays, and cursor without introducing a playback provider.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/react-native/Waveform.ts",
+        "line": 71,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderOverlay",
+      "description": "Render controlled progress or selected-range overlays without owning signal state.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/react-native/Waveform.ts",
+        "line": 110,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderCursor",
+      "description": "Render a caller-supplied cursor without coupling the component to a playback clock.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/react-native/Waveform.ts",
+        "line": 137,
+        "column": 1
+      }
+    },
+    {
+      "name": "notifyInteraction",
+      "description": "Emit only controlled seek or range updates from a completed press gesture.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/react-native/Waveform.ts",
+        "line": 155,
+        "column": 1
+      }
+    },
+    {
+      "name": "eventToProgress",
+      "description": "Translate a native press coordinate into the normalized controlled interaction contract.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/react-native/Waveform.ts",
+        "line": 165,
+        "column": 1
+      }
+    },
+    {
+      "name": "accessibilityDelta",
+      "description": "Map accessible adjustment actions to a small normalized seek increment.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/react-native/Waveform.ts",
+        "line": 170,
+        "column": 1
+      }
+    },
+    {
+      "name": "clampProgress",
+      "description": "Keep controlled cursor, progress, and interaction values inside the rendered signal bounds.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/react-native/Waveform.ts",
+        "line": 175,
+        "column": 1
+      }
+    }
+  ],
+  "sequenceScenarios": [
+    {
+      "kind": "export",
+      "name": "downsampleWaveform",
+      "sourcePath": "src/features/waveform/downsampleWaveform.ts",
+      "symbolName": "downsampleWaveform",
+      "description": "Bound each signal channel to display buckets while retaining extrema and mean values.",
+      "isReadme": false
+    }
+  ],
+  "graphs": {
+    "imports": [
+      {
+        "fromPath": "src/index.test.ts",
+        "toPath": "src/index.ts",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/waveform/downsampleWaveform.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/types/waveform.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/react-native/index.ts",
+        "toPath": "src/react-native/types.ts",
+        "sourcePath": "src/react-native/index.ts"
+      },
+      {
+        "fromPath": "src/react-native/index.ts",
+        "toPath": "src/react-native/Waveform.ts",
+        "sourcePath": "src/react-native/index.ts"
+      },
+      {
+        "fromPath": "src/react-native/renderWaveformChannels.ts",
+        "toPath": "src/features/waveform/createWaveformGeometry.ts",
+        "sourcePath": "src/react-native/renderWaveformChannels.ts"
+      },
+      {
+        "fromPath": "src/react-native/renderWaveformChannels.ts",
+        "toPath": "src/types/waveform.ts",
+        "sourcePath": "src/react-native/renderWaveformChannels.ts"
+      },
+      {
+        "fromPath": "src/react-native/types.ts",
+        "toPath": "src/types/waveform.ts",
+        "sourcePath": "src/react-native/types.ts"
+      },
+      {
+        "fromPath": "src/react-native/Waveform.ts",
+        "toPath": "src/features/waveform/createWaveformGeometry.ts",
+        "sourcePath": "src/react-native/Waveform.ts"
+      },
+      {
+        "fromPath": "src/react-native/Waveform.ts",
+        "toPath": "src/react-native/renderWaveformChannels.ts",
+        "sourcePath": "src/react-native/Waveform.ts"
+      },
+      {
+        "fromPath": "src/react-native/Waveform.ts",
+        "toPath": "src/react-native/types.ts",
+        "sourcePath": "src/react-native/Waveform.ts"
+      },
+      {
+        "fromPath": "src/web/index.ts",
+        "toPath": "src/react-native/types.ts",
+        "sourcePath": "src/web/index.ts"
+      },
+      {
+        "fromPath": "src/web/index.ts",
+        "toPath": "src/react-native/Waveform.ts",
+        "sourcePath": "src/web/index.ts"
+      },
+      {
+        "fromPath": "src/features/waveform/createWaveformGeometry.ts",
+        "toPath": "src/types/waveform.ts",
+        "sourcePath": "src/features/waveform/createWaveformGeometry.ts"
+      },
+      {
+        "fromPath": "src/features/waveform/createWaveformGeometry.ts",
+        "toPath": "src/features/waveform/downsampleWaveform.ts",
+        "sourcePath": "src/features/waveform/createWaveformGeometry.ts"
+      },
+      {
+        "fromPath": "src/features/waveform/downsampleWaveform.test.ts",
+        "toPath": "src/features/waveform/downsampleWaveform.ts",
+        "sourcePath": "src/features/waveform/downsampleWaveform.test.ts"
+      },
+      {
+        "fromPath": "src/features/waveform/downsampleWaveform.ts",
+        "toPath": "src/types/waveform.ts",
+        "sourcePath": "src/features/waveform/downsampleWaveform.ts"
+      }
+    ],
+    "calls": [
+      {
+        "fromSymbol": "src/index.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "src/index.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/index.test.ts"
+      },
+      {
+        "fromSymbol": "src/react-native/renderWaveformChannels.ts",
+        "toSymbol": "scaleChannelY",
+        "callExpression": "scaleChannelY",
+        "sourcePath": "src/react-native/renderWaveformChannels.ts"
+      },
+      {
+        "fromSymbol": "src/react-native/renderWaveformChannels.ts",
+        "toSymbol": "renderFilledColumn",
+        "callExpression": "renderFilledColumn",
+        "sourcePath": "src/react-native/renderWaveformChannels.ts"
+      },
+      {
+        "fromSymbol": "src/react-native/renderWaveformChannels.ts",
+        "toSymbol": "renderLineColumn",
+        "callExpression": "renderLineColumn",
+        "sourcePath": "src/react-native/renderWaveformChannels.ts"
+      },
+      {
+        "fromSymbol": "src/react-native/renderWaveformChannels.ts",
+        "toSymbol": "renderBarColumn",
+        "callExpression": "renderBarColumn",
+        "sourcePath": "src/react-native/renderWaveformChannels.ts"
+      },
+      {
+        "fromSymbol": "renderBarColumn",
+        "toSymbol": "createElement",
+        "callExpression": "createElement",
+        "sourcePath": "src/react-native/renderWaveformChannels.ts"
+      },
+      {
+        "fromSymbol": "renderFilledColumn",
+        "toSymbol": "createElement",
+        "callExpression": "createElement",
+        "sourcePath": "src/react-native/renderWaveformChannels.ts"
+      },
+      {
+        "fromSymbol": "renderLineColumn",
+        "toSymbol": "scaleChannelY",
+        "callExpression": "scaleChannelY",
+        "sourcePath": "src/react-native/renderWaveformChannels.ts"
+      },
+      {
+        "fromSymbol": "renderLineColumn",
+        "toSymbol": "createElement",
+        "callExpression": "createElement",
+        "sourcePath": "src/react-native/renderWaveformChannels.ts"
+      },
+      {
+        "fromSymbol": "src/react-native/Waveform.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/react-native/Waveform.test.ts"
+      },
+      {
+        "fromSymbol": "src/react-native/Waveform.test.ts",
+        "toSymbol": "asTestElement",
+        "callExpression": "asTestElement",
+        "sourcePath": "src/react-native/Waveform.test.ts"
+      },
+      {
+        "fromSymbol": "src/react-native/Waveform.test.ts",
+        "toSymbol": "Waveform",
+        "callExpression": "Waveform",
+        "sourcePath": "src/react-native/Waveform.test.ts"
+      },
+      {
+        "fromSymbol": "src/react-native/Waveform.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/react-native/Waveform.test.ts"
+      },
+      {
+        "fromSymbol": "asTestElement",
+        "toSymbol": "isTestElement",
+        "callExpression": "isTestElement",
+        "sourcePath": "src/react-native/Waveform.test.ts"
+      },
+      {
+        "fromSymbol": "Waveform",
+        "toSymbol": "useState",
+        "callExpression": "useState",
+        "sourcePath": "src/react-native/Waveform.ts"
+      },
+      {
+        "fromSymbol": "Waveform",
+        "toSymbol": "createWaveformGeometry",
+        "callExpression": "createWaveformGeometry",
+        "sourcePath": "src/react-native/Waveform.ts"
+      },
+      {
+        "fromSymbol": "Waveform",
+        "toSymbol": "clampProgress",
+        "callExpression": "clampProgress",
+        "sourcePath": "src/react-native/Waveform.ts"
+      },
+      {
+        "fromSymbol": "Waveform",
+        "toSymbol": "createInteractionProps",
+        "callExpression": "createInteractionProps",
+        "sourcePath": "src/react-native/Waveform.ts"
+      },
+      {
+        "fromSymbol": "Waveform",
+        "toSymbol": "createWaveformContent",
+        "callExpression": "createWaveformContent",
+        "sourcePath": "src/react-native/Waveform.ts"
+      },
+      {
+        "fromSymbol": "Waveform",
+        "toSymbol": "createElement",
+        "callExpression": "createElement",
+        "sourcePath": "src/react-native/Waveform.ts"
+      },
+      {
+        "fromSymbol": "onAccessibilityAction",
+        "toSymbol": "onSeek",
+        "callExpression": "props.onSeek",
+        "sourcePath": "src/react-native/Waveform.ts"
+      },
+      {
+        "fromSymbol": "onAccessibilityAction",
+        "toSymbol": "clampProgress",
+        "callExpression": "clampProgress",
+        "sourcePath": "src/react-native/Waveform.ts"
+      },
+      {
+        "fromSymbol": "onAccessibilityAction",
+        "toSymbol": "accessibilityDelta",
+        "callExpression": "accessibilityDelta",
+        "sourcePath": "src/react-native/Waveform.ts"
+      },
+      {
+        "fromSymbol": "onPressIn",
+        "toSymbol": "setPressStart",
+        "callExpression": "setPressStart",
+        "sourcePath": "src/react-native/Waveform.ts"
+      },
+      {
+        "fromSymbol": "onPressIn",
+        "toSymbol": "eventToProgress",
+        "callExpression": "eventToProgress",
+        "sourcePath": "src/react-native/Waveform.ts"
+      },
+      {
+        "fromSymbol": "onPressOut",
+        "toSymbol": "setPressStart",
+        "callExpression": "setPressStart",
+        "sourcePath": "src/react-native/Waveform.ts"
+      },
+      {
+        "fromSymbol": "onPressOut",
+        "toSymbol": "notifyInteraction",
+        "callExpression": "notifyInteraction",
+        "sourcePath": "src/react-native/Waveform.ts"
+      },
+      {
+        "fromSymbol": "onPressOut",
+        "toSymbol": "eventToProgress",
+        "callExpression": "eventToProgress",
+        "sourcePath": "src/react-native/Waveform.ts"
+      },
+      {
+        "fromSymbol": "createWaveformContent",
+        "toSymbol": "createElement",
+        "callExpression": "createElement",
+        "sourcePath": "src/react-native/Waveform.ts"
+      },
+      {
+        "fromSymbol": "src/react-native/Waveform.ts",
+        "toSymbol": "renderWaveformChannels",
+        "callExpression": "renderWaveformChannels",
+        "sourcePath": "src/react-native/Waveform.ts"
+      },
+      {
+        "fromSymbol": "createWaveformContent",
+        "toSymbol": "renderOverlay",
+        "callExpression": "renderOverlay",
+        "sourcePath": "src/react-native/Waveform.ts"
+      },
+      {
+        "fromSymbol": "createWaveformContent",
+        "toSymbol": "clampProgress",
+        "callExpression": "clampProgress",
+        "sourcePath": "src/react-native/Waveform.ts"
+      },
+      {
+        "fromSymbol": "createWaveformContent",
+        "toSymbol": "renderCursor",
+        "callExpression": "renderCursor",
+        "sourcePath": "src/react-native/Waveform.ts"
+      },
+      {
+        "fromSymbol": "renderOverlay",
+        "toSymbol": "createElement",
+        "callExpression": "createElement",
+        "sourcePath": "src/react-native/Waveform.ts"
+      },
+      {
+        "fromSymbol": "renderCursor",
+        "toSymbol": "createElement",
+        "callExpression": "createElement",
+        "sourcePath": "src/react-native/Waveform.ts"
+      },
+      {
+        "fromSymbol": "notifyInteraction",
+        "toSymbol": "onRangeChange",
+        "callExpression": "props.onRangeChange",
+        "sourcePath": "src/react-native/Waveform.ts"
+      },
+      {
+        "fromSymbol": "notifyInteraction",
+        "toSymbol": "onSeek",
+        "callExpression": "props.onSeek",
+        "sourcePath": "src/react-native/Waveform.ts"
+      },
+      {
+        "fromSymbol": "eventToProgress",
+        "toSymbol": "clampProgress",
+        "callExpression": "clampProgress",
+        "sourcePath": "src/react-native/Waveform.ts"
+      },
+      {
+        "fromSymbol": "createWaveformGeometry",
+        "toSymbol": "downsampleWaveform",
+        "callExpression": "downsampleWaveform",
+        "sourcePath": "src/features/waveform/createWaveformGeometry.ts"
+      },
+      {
+        "fromSymbol": "createWaveformGeometry",
+        "toSymbol": "resolveWaveformExtent",
+        "callExpression": "resolveWaveformExtent",
+        "sourcePath": "src/features/waveform/createWaveformGeometry.ts"
+      },
+      {
+        "fromSymbol": "src/features/waveform/createWaveformGeometry.ts",
+        "toSymbol": "valueToY",
+        "callExpression": "valueToY",
+        "sourcePath": "src/features/waveform/createWaveformGeometry.ts"
+      },
+      {
+        "fromSymbol": "src/features/waveform/downsampleWaveform.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/waveform/downsampleWaveform.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/waveform/downsampleWaveform.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/waveform/downsampleWaveform.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/waveform/downsampleWaveform.test.ts",
+        "toSymbol": "downsampleWaveform",
+        "callExpression": "downsampleWaveform",
+        "sourcePath": "src/features/waveform/downsampleWaveform.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/waveform/downsampleWaveform.ts",
+        "toSymbol": "downsampleChannel",
+        "callExpression": "downsampleChannel",
+        "sourcePath": "src/features/waveform/downsampleWaveform.ts"
+      },
+      {
+        "fromSymbol": "src/features/waveform/downsampleWaveform.ts",
+        "toSymbol": "downsampleBucket",
+        "callExpression": "downsampleBucket",
+        "sourcePath": "src/features/waveform/downsampleWaveform.ts"
+      }
+    ],
+    "typeReferences": [
+      {
+        "fromSymbol": "downsampleWaveform",
+        "toType": "WaveformColumn",
+        "sourcePath": "src/features/waveform/downsampleWaveform.ts"
+      },
+      {
+        "fromSymbol": "downsampleWaveform",
+        "toType": "WaveformData",
+        "sourcePath": "src/features/waveform/downsampleWaveform.ts"
+      },
+      {
+        "fromSymbol": "WaveformSampledSignal",
+        "toType": "WaveformChannelSamples",
+        "sourcePath": "src/types/waveform.ts"
+      },
+      {
+        "fromSymbol": "WaveformStaticSignal",
+        "toType": "WaveformChannelSamples",
+        "sourcePath": "src/types/waveform.ts"
+      }
+    ],
+    "componentComposition": []
+  }
+}

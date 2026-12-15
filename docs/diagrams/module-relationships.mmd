@@ -1,0 +1,24 @@
+graph LR
+  module_src_features_waveform_createWaveformGeometry_ts["src/features/waveform/createWaveformGeometry.ts"]
+  module_src_features_waveform_downsampleWaveform_test_ts["src/features/waveform/downsampleWaveform.test.ts"]
+  module_src_features_waveform_downsampleWaveform_ts["src/features/waveform/downsampleWaveform.ts"]
+  module_src_index_test_ts["src/index.test.ts"]
+  module_src_index_ts["src/index.ts"]
+  module_src_react_native_index_ts["src/react-native/index.ts"]
+  module_src_react_native_renderWaveformChannels_ts["src/react-native/renderWaveformChannels.ts"]
+  module_src_react_native_types_ts["src/react-native/types.ts"]
+  module_src_react_native_Waveform_test_ts["src/react-native/Waveform.test.ts"]
+  module_src_react_native_Waveform_ts["src/react-native/Waveform.ts"]
+  module_src_types_waveform_ts["src/types/waveform.ts"]
+  module_src_web_index_ts["src/web/index.ts"]
+  module_src_features_waveform_createWaveformGeometry_ts --> module_src_features_waveform_downsampleWaveform_ts
+  module_src_features_waveform_createWaveformGeometry_ts --> module_src_types_waveform_ts
+  module_src_features_waveform_downsampleWaveform_test_ts --> module_src_features_waveform_downsampleWaveform_ts
+  module_src_features_waveform_downsampleWaveform_ts --> module_src_types_waveform_ts
+  module_src_index_test_ts --> module_src_index_ts
+  module_src_react_native_renderWaveformChannels_ts --> module_src_features_waveform_createWaveformGeometry_ts
+  module_src_react_native_renderWaveformChannels_ts --> module_src_types_waveform_ts
+  module_src_react_native_types_ts --> module_src_types_waveform_ts
+  module_src_react_native_Waveform_ts --> module_src_features_waveform_createWaveformGeometry_ts
+  module_src_react_native_Waveform_ts --> module_src_react_native_renderWaveformChannels_ts
+  module_src_react_native_Waveform_ts --> module_src_react_native_types_ts

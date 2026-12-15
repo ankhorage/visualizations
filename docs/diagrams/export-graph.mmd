@@ -1,0 +1,33 @@
+graph LR
+  module_src_features_waveform_createWaveformGeometry_ts["src/features/waveform/createWaveformGeometry.ts"]
+  module_src_features_waveform_downsampleWaveform_test_ts["src/features/waveform/downsampleWaveform.test.ts"]
+  module_src_features_waveform_downsampleWaveform_ts["src/features/waveform/downsampleWaveform.ts"]
+  module_src_index_test_ts["src/index.test.ts"]
+  module_src_index_ts["src/index.ts"]
+  module_src_react_native_index_ts["src/react-native/index.ts"]
+  module_src_react_native_renderWaveformChannels_ts["src/react-native/renderWaveformChannels.ts"]
+  module_src_react_native_types_ts["src/react-native/types.ts"]
+  module_src_react_native_Waveform_test_ts["src/react-native/Waveform.test.ts"]
+  module_src_react_native_Waveform_ts["src/react-native/Waveform.ts"]
+  module_src_types_waveform_ts["src/types/waveform.ts"]
+  module_src_web_index_ts["src/web/index.ts"]
+  export_downsampleWaveform["downsampleWaveform"]
+  module_src_features_waveform_downsampleWaveform_ts --> export_downsampleWaveform
+  export_downsampleWaveform -.-> export_WaveformColumn
+  export_downsampleWaveform -.-> export_WaveformData
+  export_WaveformChannelSamples["WaveformChannelSamples"]
+  module_src_types_waveform_ts --> export_WaveformChannelSamples
+  export_WaveformColumn["WaveformColumn"]
+  module_src_types_waveform_ts --> export_WaveformColumn
+  export_WaveformData["WaveformData"]
+  module_src_types_waveform_ts --> export_WaveformData
+  export_WaveformRange["WaveformRange"]
+  module_src_types_waveform_ts --> export_WaveformRange
+  export_WaveformSampledSignal["WaveformSampledSignal"]
+  module_src_types_waveform_ts --> export_WaveformSampledSignal
+  export_WaveformSampledSignal -.-> export_WaveformChannelSamples
+  export_WaveformStaticSignal["WaveformStaticSignal"]
+  module_src_types_waveform_ts --> export_WaveformStaticSignal
+  export_WaveformStaticSignal -.-> export_WaveformChannelSamples
+  export_WaveformStyle["WaveformStyle"]
+  module_src_types_waveform_ts --> export_WaveformStyle
