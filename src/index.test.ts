@@ -9,3 +9,7 @@ test('loads the package entrypoint', () => {
 test('exposes waveform processing without a renderer dependency', () => {
   expect(entrypoint.downsampleWaveform).toBeDefined();
 });
+
+test('exposes level-meter processing without a renderer dependency', () => {
+  expect(entrypoint.processLevelMeter).toBeDefined();
+});

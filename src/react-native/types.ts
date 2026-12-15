@@ -1,5 +1,6 @@
 import type { StyleProp, ViewStyle } from 'react-native';
 
+import type { LevelMeterScale, LevelMeterState } from '../types/levelMeter.js';
 import type { WaveformData, WaveformRange, WaveformStyle } from '../types/waveform.js';
 
 /** Props for the controlled source-neutral React Native Waveform renderer. */
@@ -20,4 +21,17 @@ export interface WaveformProps {
   readonly variant?: WaveformStyle;
   readonly onRangeChange?: (range: WaveformRange) => void;
   readonly onSeek?: (progress: number) => void;
+}
+
+/** Props for the source-neutral React Native LevelMeter renderer. */
+export interface LevelMeterProps {
+  readonly accessibilityLabel: string;
+  readonly height: number;
+  readonly scale: LevelMeterScale;
+  readonly state: LevelMeterState;
+  readonly width: number;
+  readonly backgroundColor?: string;
+  readonly color?: string;
+  readonly peakColor?: string;
+  readonly style?: StyleProp<ViewStyle>;
 }
